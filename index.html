@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 325 | שלט משולב עם כפתורים גדולים במחשב ובנייד | 18.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=325 -->
+<!-- INDEX_VERSION: 326 | עש״ן ד״ק: מעברי דיזולב רכים וספירלות טורקיז וירוק | 18.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=326 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="325" />
+  <meta name="app-version" content="326" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -1469,12 +1469,6 @@
     .visit-counter-error[hidden]{display:none}
   </style>
 <style>.smoke-steps{display:flex;justify-content:space-around;font-size:clamp(11px,3vw,17px);margin-bottom:5px;color:#375955;direction:rtl}.smoke-steps span{padding:3px;border-radius:8px}.smoke-steps .selected{background:#166865;color:white}</style><style>
-.inner-sea{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:4;animation:appear320 .85s ease}
-.inner-sea strong{position:relative;z-index:2;width:83%;background:#fffbf1e6;border-radius:1em;padding:.7em;font-size:clamp(16px,min(5vw,3.2vh),34px);color:#143e48;line-height:1.4;direction:rtl;text-align:center;text-wrap:balance}
-.inner-sea svg{position:absolute;width:23%;opacity:.57;animation:spin320 16s linear infinite;top:8%;left:12%}
-.inner-sea svg:nth-of-type(even){left:66%;animation-direction:reverse}
-.inner-sea svg:nth-of-type(n+3){top:auto;bottom:8%}
-@keyframes spin320{to{transform:rotate(360deg)}}@keyframes appear320{from{opacity:0}}
 </style><style>
 
 /* The photo and the two lines of guidance are a single responsive figure. */
@@ -1518,7 +1512,7 @@
 .cue-instruction{direction:rtl;white-space:normal;text-wrap:balance}
 .cue-text-only{direction:rtl}
 .visualizer .cue-stage .image-only-content img{object-fit:contain!important}
-@media(prefers-reduced-motion:reduce){.inner-sea,.inner-sea svg{animation:none}}
+
 /* Keep the button reachable throughout the countdown and music. */
 .viz-core .countdown-overlay{
   display:flex;flex-direction:column;container-type:size;opacity:0;visibility:hidden;
@@ -1679,15 +1673,56 @@
 }
 @media(prefers-reduced-motion:reduce){.transport,.player-bar{transition:none}}
 
+/* Ashan Dak: blend illustrations independently of text and controls. */
+.cue-stage.ashan-stage{isolation:isolate;transition:none;transform:none;filter:none}
+.ashan-layer{position:absolute;inset:0;overflow:hidden;border-radius:22px 22px 0 0;pointer-events:none}
+.ashan-layer .ashan-figure{background:transparent!important}
+.ashan-layer.outgoing :is(.cue-caption,.smoke-steps,.ashan-name,.ashan-thought){visibility:hidden}
+.ashan-layer .ashan-art{transition:opacity .09s linear}
+.ashan-layer.ashan-full{display:grid;place-items:center}
+.ashan-full img.ashan-art{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain!important;box-shadow:none}
+.ashan-name,.ashan-thought{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;
+  direction:rtl;text-align:center;text-wrap:balance;color:#133f44;background:#fffff2ee;
+  border:1px solid #fffdf4;border-radius:24px;box-shadow:0 7px 28px #13494425;
+  font-weight:800;line-height:1.25;animation:ashanEnter 1.2s ease both;
+}
+.ashan-name{font-size:clamp(23px,min(9cqw,10cqh),60px);white-space:nowrap;padding:.24em .6em}
+.ashan-thought{font-size:clamp(19px,min(6.25cqw,5.4cqh),36px);width:max-content;max-width:85%;padding:.62em 1em;line-height:1.42}
+.spiral-art{
+  position:absolute;inset:0;overflow:hidden;container-type:size;
+  background:radial-gradient(ellipse at 50% 47%,#fffbe0,#d6f3df 39%,#a5e1d6 72%,#77c5c1 110%);
+}
+.spiral-pair{
+  display:grid;position:absolute;top:50%;left:50%;width:max(126cqw,125cqh);aspect-ratio:1;
+  transform:translate(-50%,-50%);animation:ashanBreathe 17s ease-in-out infinite alternate;
+}
+.spiral-pair canvas{grid-area:1/1;width:100%;height:100%;min-width:0;min-height:0;filter:drop-shadow(0 12px 13px #0f645850);animation:ashanTurn 64s linear infinite}
+.spiral-pair canvas+canvas{animation-name:ashanWeave;animation-duration:64s}
+@keyframes ashanEnter{from{opacity:0}to{opacity:1}}
+@keyframes ashanTurn{to{transform:rotate(360deg)}}
+@keyframes ashanWeave{
+  0%{transform:rotate(0deg)}25%{transform:rotate(102deg)}
+  50%{transform:rotate(180deg)}75%{transform:rotate(258deg)}100%{transform:rotate(360deg)}
+}
+@keyframes ashanBreathe{
+  from{transform:translate(-51%,-49%) scale(.98,.94)}
+  to{transform:translate(-49%,-51%) scale(1.04,1.06)}
+}
+.visualizer[data-mode=paused] .spiral-pair,.visualizer[data-mode=paused] .spiral-pair canvas{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .spiral-pair,.spiral-pair canvas,.ashan-name,.ashan-thought{animation:none}
+  .ashan-layer .ashan-art{transition:none;opacity:1!important}
+}
 </style></head>
 <body>
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=325" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=326" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 325 | 18.12.2026</div>
+        <div class="version-line">גרסה 326 | 18.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -1705,7 +1740,7 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=325" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=326" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-visual-area"><div class="viz-core"><div class="viz-center">
@@ -1736,7 +1771,7 @@
   </div>
   </div>
   <script>
-    const APP_VERSION='325';
+    const APP_VERSION='326';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -1759,7 +1794,7 @@
     const practiceMiniCount = document.getElementById('practiceMiniCount');
     const practiceAutoCloseSeconds = document.getElementById('practiceAutoCloseSeconds');
 
-    let buttons=[],audios=[],currentAudio=null,currentTitle='',currentTrackId='',cuesByTrack={"thin-smoke-intro":[{"start":"0:00.00","end":"0:04.00","step":0,"type":"text-image","src":"assets/cue-images/02_woman_waving_books_hebrew.jpg","text":"שלום וברוכים הבאים להרפיית עש״ן ד״ק"},{"start":"0:04.00","end":"0:08.30","step":0,"type":"text-image","src":"assets/cue-images/02_woman_waving_books_hebrew.jpg","text":"נלמד שיטה קצרה ופשוטה להרגעה עצמית"},{"start":"0:08.30","end":"0:16.50","step":0,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"אפשר להשתמש בשיטה כשמרגישים מתח או לחץ"},{"start":"0:16.50","end":"0:20.20","step":0,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"בכל מקום ובזמן קצר"},{"start":"0:20.20","end":"0:26.10","step":0,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"ראשי תיבות של חמישה צעדים שיעזרו לנו להירגע","acronym":true},{"start":"0:26.10","end":"0:28.35","step":1,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"עצור","acronym":true},{"start":"0:28.35","end":"0:30.15","step":2,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"שרירים","acronym":true},{"start":"0:30.15","end":"0:32.10","step":3,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"נשימות","acronym":true},{"start":"0:32.10","end":"0:34.50","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"דיבור פנימי מרגיע","acronym":true},{"start":"0:34.50","end":"0:36.00","step":5,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"קדימה","acronym":true},{"start":"0:36.00","end":"0:38.25","step":0,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"בואו נלמד מהו כל צעד"},{"start":"0:38.25","end":"0:41.00","step":0,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"נשב בנוח"},{"start":"0:41.00","end":"0:47.65","step":0,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"כפות הרגליים על הרצפה והידיים על הירכיים"},{"start":"0:47.65","end":"0:51.10","step":1,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"עצור או עצרי"},{"start":"0:51.10","end":"0:56.35","step":1,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"נעצור לרגע את מה שעשינו"},{"start":"0:56.35","end":"0:59.35","step":1,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נפנה את תשומת הלב לעצמנו"},{"start":"0:59.35","end":"1:03.80","step":1,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נקשיב לנשימה ולתחושות בגוף"},{"start":"1:03.80","end":"1:10.55","step":1,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"אין צורך לעשות דבר, רק לעצור לרגע"},{"type":"image","src":"assets/cue-images/ashan-wait.webp","start":"1:10.55","end":"1:41.75","alt":"מיד נתחיל בכיווץ השרירים, חכו לספירה...","waiting":true},{"start":"1:41.75","end":"1:42.60","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"1"},{"start":"1:42.60","end":"1:43.70","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"2"},{"start":"1:43.70","end":"1:44.90","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"3"},{"start":"1:44.90","end":"1:45.60","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"4"},{"start":"1:45.60","end":"1:46.65","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"5"},{"start":"1:46.65","end":"1:51.35","step":2,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"ולשחרר…"},{"start":"1:51.35","end":"1:55.05","step":2,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"נאפשר לכל השרירים להרפות"},{"start":"1:55.05","end":"2:06.95","step":2,"type":"text-image","src":"assets/cue-images/05-woman-peaceful-in-armchair.jpg","text":"נרגיש את ההבדל בין מתח לרפיון"},{"start":"2:06.95","end":"2:10.20","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימות"},{"start":"2:10.20","end":"2:18.65","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"ניקח חמש נשימות איטיות, עמוקות ורגועות"},{"start":"2:18.65","end":"2:22.35","step":3,"type":"text-image","src":"assets/cue-images/11-peaceful-breathing-blue-armchair.jpg","text":"נשאף לאט ובשקט דרך האף"},{"start":"2:22.35","end":"2:25.20","step":3,"type":"text-image","src":"assets/cue-images/11-peaceful-breathing-blue-armchair.jpg","text":"נאפשר לבטן להתרחב בעדינות"},{"start":"2:25.20","end":"2:29.00","step":3,"type":"text-image","src":"assets/cue-images/14-calm-breathing-blue-armchair-exhale.jpg","text":"בנשיפה הבטן חוזרת בעדינות למקומה"},{"start":"2:29.00","end":"2:30.60","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה ראשונה"},{"start":"2:30.60","end":"2:34.20","step":3,"type":"text-image","src":"assets/cue-images/11-peaceful-breathing-blue-armchair.jpg","text":"נכניס אוויר לאט דרך האף"},{"start":"2:34.20","end":"2:39.10","step":3,"type":"text-image","src":"assets/cue-images/14-calm-breathing-blue-armchair-exhale.jpg","text":"ונוציא את האוויר"},{"start":"2:39.10","end":"2:42.00","step":3,"type":"text-image","src":"assets/cue-images/11-peaceful-breathing-blue-armchair.jpg","text":"נכניס אוויר, הבטן עולה"},{"start":"2:42.00","end":"2:45.25","step":3,"type":"text-image","src":"assets/cue-images/14-calm-breathing-blue-armchair-exhale.jpg","text":"נוציא אוויר, הבטן יורדת"},{"start":"2:45.25","end":"2:48.50","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה שלישית"},{"start":"2:48.50","end":"2:52.55","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה רביעית"},{"start":"2:52.55","end":"2:56.90","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה חמישית"},{"start":"2:56.90","end":"3:02.75","step":3,"type":"text-image","src":"assets/cue-images/05-woman-peaceful-in-armchair.jpg","text":"נחזור לנשימה הטבעית שלנו"},{"start":"3:02.75","end":"3:04.75","step":4,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"דיבור פנימי מרגיע"},{"start":"3:04.75","end":"3:06.80","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"דיבור פנימי מרגיע","inner":true},{"start":"3:06.80","end":"3:13.40","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"מה אנחנו אומרים לעצמנו בלי להשמיע קול?","inner":true},{"start":"3:13.40","end":"3:22.50","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"במצבי לחץ נבחר דיבור פנימי שירגיע אותנו","inner":true},{"start":"3:22.50","end":"3:26.40","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"״כבר התמודדתי בעבר עם מצבים קשים״","inner":true},{"start":"3:26.40","end":"3:31.00","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"״גם אם קשה לי עכשיו, יש לי כוחות להתמודד״","inner":true},{"start":"3:31.00","end":"3:33.65","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"״אני לא צריך לפתור הכול עכשיו״","inner":true},{"start":"3:33.65","end":"3:37.95","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"״אני יכול להתקדם צעד אחר צעד״","inner":true},{"start":"3:37.95","end":"3:45.35","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"נבחר משפטים שמתאימים לנו ונזכור אותם","inner":true},{"start":"3:45.35","end":"3:48.35","step":4,"type":"text-image","src":"assets/cue-images/05-woman-peaceful-in-armchair.jpg","text":"נבחר משפטים שמתאימים לנו ונזכור אותם","inner":false},{"start":"3:48.35","end":"3:55.25","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"קדימה"},{"start":"3:55.25","end":"3:59.55","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"מה נרצה לעשות עכשיו?"},{"start":"3:59.55","end":"4:04.25","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"לחזור לפעילות הקודמת או לבחור משהו אחר?"},{"start":"4:04.25","end":"4:07.80","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"העיקר לעשות משהו פעיל"},{"start":"4:07.80","end":"4:13.73","step":0,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"ניזכר בחמשת הצעדים של עש״ן ד״ק","acronym":true},{"start":"4:13.73","end":"4:15.44","step":1,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"עצור","acronym":true},{"start":"4:15.44","end":"4:17.07","step":2,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"שרירים","acronym":true},{"start":"4:17.07","end":"4:18.70","step":3,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"נשימות","acronym":true},{"start":"4:18.70","end":"4:21.40","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"דיבור פנימי מרגיע","acronym":true},{"start":"4:21.40","end":"4:23.47","step":5,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"קדימה","acronym":true}],"thin-smoke-practice":[{"start":"0:00.00","end":"0:06.05","step":0,"type":"text-image","src":"assets/cue-images/02_woman_waving_books_hebrew.jpg","text":"ברוכים הבאים לתרגול עש״ן ד״ק"},{"start":"0:06.05","end":"0:09.35","step":0,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"נתרגל יחד את חמשת הצעדים"},{"start":"0:09.35","end":"0:12.60","step":0,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"נשב בנוח, כפות הרגליים על הרצפה"},{"start":"0:12.60","end":"0:17.25","step":0,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"נניח את הידיים על הירכיים"},{"start":"0:17.25","end":"0:21.65","step":1,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"עצור או עצרי"},{"start":"0:21.65","end":"0:24.40","step":1,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"נעצור לרגע את מה שעשינו"},{"start":"0:24.40","end":"0:26.55","step":1,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נפנה את תשומת הלב לעצמנו"},{"start":"0:26.55","end":"0:34.50","step":1,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נקשיב לנשימה ולתחושות בגוף"},{"type":"image","src":"assets/cue-images/ashan-wait.webp","start":"0:34.50","end":"0:43.45","alt":"מיד נתחיל בכיווץ השרירים, חכו לספירה...","waiting":true},{"start":"0:43.45","end":"0:44.55","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"1"},{"start":"0:44.55","end":"0:45.65","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"2"},{"start":"0:45.65","end":"0:46.90","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"3"},{"start":"0:46.90","end":"0:47.80","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"4"},{"start":"0:47.80","end":"0:48.95","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"5"},{"start":"0:48.95","end":"0:53.80","step":2,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"ולשחרר…"},{"start":"0:53.80","end":"0:57.20","step":2,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"נאפשר לכל השרירים להרפות"},{"start":"0:57.20","end":"1:03.20","step":2,"type":"text-image","src":"assets/cue-images/05-woman-peaceful-in-armchair.jpg","text":"נרגיש את הרפיון"},{"start":"1:03.20","end":"1:05.40","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימות"},{"start":"1:05.40","end":"1:10.50","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"ניקח חמש נשימות איטיות, עמוקות ורגועות"},{"start":"1:10.50","end":"1:12.15","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה ראשונה"},{"start":"1:12.15","end":"1:16.70","step":3,"type":"text-image","src":"assets/cue-images/11-peaceful-breathing-blue-armchair.jpg","text":"נשאף לאט דרך האף, הבטן עולה"},{"start":"1:16.70","end":"1:22.45","step":3,"type":"text-image","src":"assets/cue-images/14-calm-breathing-blue-armchair-exhale.jpg","text":"ננשוף לאט דרך הפה, הבטן יורדת"},{"start":"1:22.45","end":"1:24.00","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה שנייה"},{"start":"1:24.00","end":"1:26.85","step":3,"type":"text-image","src":"assets/cue-images/11-peaceful-breathing-blue-armchair.jpg","text":"נכניס אוויר"},{"start":"1:26.85","end":"1:30.45","step":3,"type":"text-image","src":"assets/cue-images/14-calm-breathing-blue-armchair-exhale.jpg","text":"ונוציא"},{"start":"1:30.45","end":"1:36.70","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה שלישית"},{"start":"1:36.70","end":"1:42.00","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה רביעית"},{"start":"1:42.00","end":"1:48.85","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה חמישית"},{"start":"1:48.85","end":"1:55.20","step":3,"type":"text-image","src":"assets/cue-images/05-woman-peaceful-in-armchair.jpg","text":"נחזור לנשימה הטבעית שלנו"},{"start":"1:55.20","end":"1:57.20","step":4,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"דיבור פנימי מרגיע"},{"start":"1:57.20","end":"1:58.55","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"דיבור פנימי מרגיע","inner":true},{"start":"1:58.55","end":"2:02.55","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"ניזכר במשפט המרגיע שבחרנו לעצמנו","inner":true},{"start":"2:02.55","end":"2:07.25","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"״גם אם קשה לי עכשיו, אני רוצה להתמודד״","inner":true},{"start":"2:07.25","end":"2:11.50","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"״זה אולי קשה, אבל לא מסוכן״","inner":true},{"start":"2:11.50","end":"2:16.80","step":4,"type":"text-image","src":"assets/cue-images/ashan-waves316.jpg","text":"נאמר לעצמנו בשקט את המשפט שמתאים לנו","inner":true},{"start":"2:16.80","end":"2:19.80","step":4,"type":"text-image","src":"assets/cue-images/05-woman-peaceful-in-armchair.jpg","text":"נאמר לעצמנו בשקט את המשפט שמתאים לנו","inner":false},{"start":"2:19.80","end":"2:21.90","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"קדימה"},{"start":"2:21.90","end":"2:25.00","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"מה נרצה לעשות עכשיו?"},{"start":"2:25.00","end":"2:29.90","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"לחזור לפעילות הקודמת או לעשות משהו אחר?"},{"start":"2:29.90","end":"2:38.80","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"נבחר את הצעד הבא שלנו"},{"start":"2:38.80","end":"2:41.11","step":0,"type":"text-image","src":"assets/cue-images/02_woman_waving_books_hebrew.jpg","text":"תודה שתרגלתם"}]},activeCueKey='',cueCheckInterval=null,timerInterval=null,isSeeking=false,breathTimer=null,breathPhaseMode='inhale',breathSecondsLeft=3,wakeLock=null,countdownTimeouts=[],countdownActive=false,waitingForManualStart=false,countdownAudioPrimed=false;
+    let buttons=[],audios=[],currentAudio=null,currentTitle='',currentTrackId='',cuesByTrack={"thin-smoke-intro":[{"start":"0:00.00","end":"0:04.00","step":0,"type":"text-image","src":"assets/cue-images/02_woman_waving_books_hebrew.jpg","text":"שלום וברוכים הבאים להרפיית עש״ן ד״ק"},{"start":"0:04.00","end":"0:08.30","step":0,"type":"text-image","src":"assets/cue-images/02_woman_waving_books_hebrew.jpg","text":"נלמד שיטה קצרה ופשוטה להרגעה עצמית"},{"start":"0:08.30","end":"0:16.50","step":0,"type":"text-image","spiral":true,"text":"אפשר להשתמש בשיטה כשמרגישים מתח או לחץ"},{"start":"0:16.50","end":"0:20.20","step":0,"type":"text-image","spiral":true,"text":"בכל מקום ובזמן קצר"},{"start":"0:20.20","end":"0:26.10","step":0,"type":"text-image","spiral":true,"text":"ראשי תיבות של חמישה צעדים שיעזרו לנו להירגע","acronym":true},{"start":"0:26.10","end":"0:28.35","step":1,"type":"text-image","spiral":true,"text":"עצור","acronym":true},{"start":"0:28.35","end":"0:30.15","step":2,"type":"text-image","spiral":true,"text":"שרירים","acronym":true},{"start":"0:30.15","end":"0:32.10","step":3,"type":"text-image","spiral":true,"text":"נשימות","acronym":true},{"start":"0:32.10","end":"0:34.50","step":4,"type":"text-image","spiral":true,"text":"דיבור פנימי מרגיע","acronym":true},{"start":"0:34.50","end":"0:36.00","step":5,"type":"text-image","spiral":true,"text":"קדימה","acronym":true},{"start":"0:36.00","end":"0:38.25","step":0,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"בואו נלמד מהו כל צעד"},{"start":"0:38.25","end":"0:41.00","step":0,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"נשב בנוח"},{"start":"0:41.00","end":"0:47.65","step":0,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"כפות הרגליים על הרצפה והידיים על הירכיים"},{"start":"0:47.65","end":"0:51.10","step":1,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"עצור או עצרי"},{"start":"0:51.10","end":"0:56.35","step":1,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"נעצור לרגע את מה שעשינו"},{"start":"0:56.35","end":"0:59.35","step":1,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נפנה את תשומת הלב לעצמנו"},{"start":"0:59.35","end":"1:03.80","step":1,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נקשיב לנשימה ולתחושות בגוף"},{"start":"1:03.80","end":"1:10.55","step":1,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"אין צורך לעשות דבר, רק לעצור לרגע"},{"type":"image","src":"assets/cue-images/ashan-wait.webp","start":"1:10.55","end":"1:41.75","alt":"מיד נתחיל בכיווץ השרירים, חכו לספירה...","waiting":true},{"start":"1:41.75","end":"1:42.60","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"1"},{"start":"1:42.60","end":"1:43.70","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"2"},{"start":"1:43.70","end":"1:44.90","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"3"},{"start":"1:44.90","end":"1:45.60","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"4"},{"start":"1:45.60","end":"1:46.65","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"5"},{"start":"1:46.65","end":"1:51.35","step":2,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"ולשחרר…"},{"start":"1:51.35","end":"1:55.05","step":2,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"נאפשר לכל השרירים להרפות"},{"start":"1:55.05","end":"2:06.95","step":2,"type":"text-image","src":"assets/cue-images/05-woman-peaceful-in-armchair.jpg","text":"נרגיש את ההבדל בין מתח לרפיון"},{"start":"2:06.95","end":"2:10.20","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימות"},{"start":"2:10.20","end":"2:18.65","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"ניקח חמש נשימות איטיות, עמוקות ורגועות"},{"start":"2:18.65","end":"2:22.35","step":3,"type":"text-image","src":"assets/cue-images/11-peaceful-breathing-blue-armchair.jpg","text":"נשאף לאט ובשקט דרך האף"},{"start":"2:22.35","end":"2:25.20","step":3,"type":"text-image","src":"assets/cue-images/11-peaceful-breathing-blue-armchair.jpg","text":"נאפשר לבטן להתרחב בעדינות"},{"start":"2:25.20","end":"2:29.00","step":3,"type":"text-image","src":"assets/cue-images/14-calm-breathing-blue-armchair-exhale.jpg","text":"בנשיפה הבטן חוזרת בעדינות למקומה"},{"start":"2:29.00","end":"2:30.60","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה ראשונה"},{"start":"2:30.60","end":"2:34.20","step":3,"type":"text-image","src":"assets/cue-images/11-peaceful-breathing-blue-armchair.jpg","text":"נכניס אוויר לאט דרך האף"},{"start":"2:34.20","end":"2:39.10","step":3,"type":"text-image","src":"assets/cue-images/14-calm-breathing-blue-armchair-exhale.jpg","text":"ונוציא את האוויר"},{"start":"2:39.10","end":"2:42.00","step":3,"type":"text-image","src":"assets/cue-images/11-peaceful-breathing-blue-armchair.jpg","text":"נכניס אוויר, הבטן עולה"},{"start":"2:42.00","end":"2:45.25","step":3,"type":"text-image","src":"assets/cue-images/14-calm-breathing-blue-armchair-exhale.jpg","text":"נוציא אוויר, הבטן יורדת"},{"start":"2:45.25","end":"2:48.50","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה שלישית"},{"start":"2:48.50","end":"2:52.55","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה רביעית"},{"start":"2:52.55","end":"2:56.90","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה חמישית"},{"start":"2:56.90","end":"3:02.75","step":3,"type":"text-image","src":"assets/cue-images/05-woman-peaceful-in-armchair.jpg","text":"נחזור לנשימה הטבעית שלנו"},{"start":"3:02.75","end":"3:04.75","step":4,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"דיבור פנימי מרגיע"},{"start":"3:04.75","end":"3:06.80","step":4,"type":"text-image","spiral":true,"text":"דיבור פנימי מרגיע","inner":true},{"start":"3:06.80","end":"3:13.40","step":4,"type":"text-image","spiral":true,"text":"מה אנחנו אומרים לעצמנו בלי להשמיע קול?","inner":true},{"start":"3:13.40","end":"3:22.50","step":4,"type":"text-image","spiral":true,"text":"במצבי לחץ נבחר דיבור פנימי שירגיע אותנו","inner":true},{"start":"3:22.50","end":"3:26.40","step":4,"type":"text-image","spiral":true,"text":"״כבר התמודדתי בעבר עם מצבים קשים״","inner":true},{"start":"3:26.40","end":"3:31.00","step":4,"type":"text-image","spiral":true,"text":"״גם אם קשה לי עכשיו, יש לי כוחות להתמודד״","inner":true},{"start":"3:31.00","end":"3:33.65","step":4,"type":"text-image","spiral":true,"text":"״אני לא צריך לפתור הכול עכשיו״","inner":true},{"start":"3:33.65","end":"3:37.95","step":4,"type":"text-image","spiral":true,"text":"״אני יכול להתקדם צעד אחר צעד״","inner":true},{"start":"3:37.95","end":"3:45.35","step":4,"type":"text-image","spiral":true,"text":"נבחר משפטים שמתאימים לנו ונזכור אותם","inner":true},{"start":"3:45.35","end":"3:48.35","step":4,"type":"text-image","src":"assets/cue-images/05-woman-peaceful-in-armchair.jpg","text":"נבחר משפטים שמתאימים לנו ונזכור אותם","inner":false},{"start":"3:48.35","end":"3:55.25","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"קדימה"},{"start":"3:55.25","end":"3:59.55","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"מה נרצה לעשות עכשיו?"},{"start":"3:59.55","end":"4:04.25","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"לחזור לפעילות הקודמת או לבחור משהו אחר?"},{"start":"4:04.25","end":"4:07.80","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"העיקר לעשות משהו פעיל"},{"start":"4:07.80","end":"4:13.73","step":0,"type":"text-image","spiral":true,"text":"ניזכר בחמשת הצעדים של עש״ן ד״ק","acronym":true},{"start":"4:13.73","end":"4:15.44","step":1,"type":"text-image","spiral":true,"text":"עצור","acronym":true},{"start":"4:15.44","end":"4:17.07","step":2,"type":"text-image","spiral":true,"text":"שרירים","acronym":true},{"start":"4:17.07","end":"4:18.70","step":3,"type":"text-image","spiral":true,"text":"נשימות","acronym":true},{"start":"4:18.70","end":"4:21.40","step":4,"type":"text-image","spiral":true,"text":"דיבור פנימי מרגיע","acronym":true},{"start":"4:21.40","end":"4:23.47","step":5,"type":"text-image","spiral":true,"text":"קדימה","acronym":true}],"thin-smoke-practice":[{"start":"0:00.00","end":"0:06.05","step":0,"type":"text-image","src":"assets/cue-images/02_woman_waving_books_hebrew.jpg","text":"ברוכים הבאים לתרגול עש״ן ד״ק"},{"start":"0:06.05","end":"0:09.35","step":0,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"נתרגל יחד את חמשת הצעדים"},{"start":"0:09.35","end":"0:12.60","step":0,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"נשב בנוח, כפות הרגליים על הרצפה"},{"start":"0:12.60","end":"0:17.25","step":0,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"נניח את הידיים על הירכיים"},{"start":"0:17.25","end":"0:21.65","step":1,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"עצור או עצרי"},{"start":"0:21.65","end":"0:24.40","step":1,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"נעצור לרגע את מה שעשינו"},{"start":"0:24.40","end":"0:26.55","step":1,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נפנה את תשומת הלב לעצמנו"},{"start":"0:26.55","end":"0:34.50","step":1,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נקשיב לנשימה ולתחושות בגוף"},{"type":"image","src":"assets/cue-images/ashan-wait.webp","start":"0:34.50","end":"0:43.45","alt":"מיד נתחיל בכיווץ השרירים, חכו לספירה...","waiting":true},{"start":"0:43.45","end":"0:44.55","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"1"},{"start":"0:44.55","end":"0:45.65","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"2"},{"start":"0:45.65","end":"0:46.90","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"3"},{"start":"0:46.90","end":"0:47.80","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"4"},{"start":"0:47.80","end":"0:48.95","step":2,"type":"text-image","src":"assets/cue-images/ashan-woman-tension314.jpg","text":"5"},{"start":"0:48.95","end":"0:53.80","step":2,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"ולשחרר…"},{"start":"0:53.80","end":"0:57.20","step":2,"type":"text-image","src":"assets/cue-images/04-woman-in-sunlit-armchair.jpg","text":"נאפשר לכל השרירים להרפות"},{"start":"0:57.20","end":"1:03.20","step":2,"type":"text-image","src":"assets/cue-images/05-woman-peaceful-in-armchair.jpg","text":"נרגיש את הרפיון"},{"start":"1:03.20","end":"1:05.40","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימות"},{"start":"1:05.40","end":"1:10.50","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"ניקח חמש נשימות איטיות, עמוקות ורגועות"},{"start":"1:10.50","end":"1:12.15","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה ראשונה"},{"start":"1:12.15","end":"1:16.70","step":3,"type":"text-image","src":"assets/cue-images/11-peaceful-breathing-blue-armchair.jpg","text":"נשאף לאט דרך האף, הבטן עולה"},{"start":"1:16.70","end":"1:22.45","step":3,"type":"text-image","src":"assets/cue-images/14-calm-breathing-blue-armchair-exhale.jpg","text":"ננשוף לאט דרך הפה, הבטן יורדת"},{"start":"1:22.45","end":"1:24.00","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה שנייה"},{"start":"1:24.00","end":"1:26.85","step":3,"type":"text-image","src":"assets/cue-images/11-peaceful-breathing-blue-armchair.jpg","text":"נכניס אוויר"},{"start":"1:26.85","end":"1:30.45","step":3,"type":"text-image","src":"assets/cue-images/14-calm-breathing-blue-armchair-exhale.jpg","text":"ונוציא"},{"start":"1:30.45","end":"1:36.70","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה שלישית"},{"start":"1:36.70","end":"1:42.00","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה רביעית"},{"start":"1:42.00","end":"1:48.85","step":3,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"נשימה חמישית"},{"start":"1:48.85","end":"1:55.20","step":3,"type":"text-image","src":"assets/cue-images/05-woman-peaceful-in-armchair.jpg","text":"נחזור לנשימה הטבעית שלנו"},{"start":"1:55.20","end":"1:57.20","step":4,"type":"text-image","src":"assets/cue-images/06-woman-relaxing-blue-armchair.jpg","text":"דיבור פנימי מרגיע"},{"start":"1:57.20","end":"1:58.55","step":4,"type":"text-image","spiral":true,"text":"דיבור פנימי מרגיע","inner":true},{"start":"1:58.55","end":"2:02.55","step":4,"type":"text-image","spiral":true,"text":"ניזכר במשפט המרגיע שבחרנו לעצמנו","inner":true},{"start":"2:02.55","end":"2:07.25","step":4,"type":"text-image","spiral":true,"text":"״גם אם קשה לי עכשיו, אני רוצה להתמודד״","inner":true},{"start":"2:07.25","end":"2:11.50","step":4,"type":"text-image","spiral":true,"text":"״זה אולי קשה, אבל לא מסוכן״","inner":true},{"start":"2:11.50","end":"2:16.80","step":4,"type":"text-image","spiral":true,"text":"נאמר לעצמנו בשקט את המשפט שמתאים לנו","inner":true},{"start":"2:16.80","end":"2:19.80","step":4,"type":"text-image","src":"assets/cue-images/05-woman-peaceful-in-armchair.jpg","text":"נאמר לעצמנו בשקט את המשפט שמתאים לנו","inner":false},{"start":"2:19.80","end":"2:21.90","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"קדימה"},{"start":"2:21.90","end":"2:25.00","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"מה נרצה לעשות עכשיו?"},{"start":"2:25.00","end":"2:29.90","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"לחזור לפעילות הקודמת או לעשות משהו אחר?"},{"start":"2:29.90","end":"2:38.80","step":5,"type":"text-image","src":"assets/cue-images/01_woman_natural_light_books_hebrew.jpg","text":"נבחר את הצעד הבא שלנו"},{"start":"2:38.80","end":"2:41.11","step":0,"type":"text-image","src":"assets/cue-images/02_woman_waving_books_hebrew.jpg","text":"תודה שתרגלתם"}]},activeCueKey='',cueCheckInterval=null,timerInterval=null,isSeeking=false,breathTimer=null,breathPhaseMode='inhale',breathSecondsLeft=3,wakeLock=null,countdownTimeouts=[],countdownActive=false,waitingForManualStart=false,countdownAudioPrimed=false;
     const COUNTDOWN_STEP_MS=1500,COUNTDOWN_DISSOLVE_MS=420;
     const fallbackTracks=[{id:'mindfulness',title:'תרגול מיינדפולנס',description:'תרגיל מיינדפולנס בהתבסס על המודולה של בארלו בפרוטוקול המאוחד',icon:'念',audio:'audio/mindfulness.mp3',status:'ready'},{id:'progressive-muscle-relaxation',title:'הרפיית שרירים פרוגרסיבית',description:"הרפיה על שם ג'ייקובסון",icon:'〰️',audio:'audio/progressive-muscle-relaxation.mp3',status:'ready'},{id:'diaphragmatic-breathing',title:'הרפיית נשימה סרעפתית',description:'הקנייה ותרגול של נשימה סרעפתית',icon:'🌬️',audio:'audio/diaphragmatic-breathing-intro.mp3',status:'ready'},{id:'diaphragmatic-breathing-holds',title:'נשימה סרעפתית עם עצירות',description:'תרגול נשימה סרעפתית עם עצירות קצרות.',icon:'🌬️',audio:'audio/diaphragmatic-breathing-holds.mp3',status:'preparing'},{id:'short-relaxation',title:'הרפיה מקוצרת',description:'תרגול קצר ועוצמתי.',icon:'⚡',audio:'audio/short-relaxation.mp3',status:'preparing'},{id:'thin-smoke',title:'עשן דק',description:"רצף פעולות להרפיה יעילה מבית מדרשו של פרופ' דני חמיאל",icon:'🌫️',audio:'audio/thin-smoke.mp3',status:'preparing'}];
     
@@ -2072,7 +2107,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=325');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=326');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -2089,10 +2124,208 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       return after>0;
     }
     function formatTime(s){if(!Number.isFinite(s)||s<0)return'00:00';const total=Math.floor(s),m=Math.floor(total/60),sec=total%60;return`${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`}function parseCueTime(v){if(!v||typeof v!=='string')return 0;const p=v.split(':').map(Number);if(p.some(Number.isNaN))return 0;if(p.length===2)return p[0]*60+p[1];if(p.length===3)return p[0]*3600+p[1]*60+p[2];return 0}function getActiveCue(id,sec){const list=cuesByTrack[id]||[];return list.find(c=>sec>=parseCueTime(c.start)&&sec<parseCueTime(c.end))}function cueKey(c){return c?[c.type||'text',c.start||'',c.end||'',c.text||'',c.src||'',c.alt||''].join('|'):''}function buildCueMarkup(c){if(!c)return'';const type=c.type||'text',text=escapeHtml(c.text||''),src=escapeHtml(c.src||''),alt=escapeHtml(c.alt||c.text||'תמונת המחשה');if(type==='image')return`<div class="cue-content image-only-content"><img class="cue-image only-image" src="${src}" alt="${alt}" /></div>`;if(type==='text-image')return`<div class="cue-content text-image-content"><div class="cue-image-wrap"><img class="cue-image with-caption" src="${src}" alt="${alt}" /></div></div>`;return`<div class="cue-content text-only-content"><div class="cue-text-only">${text}</div></div>`}
-    function updateCueDisplay(){if(!cueStage||!currentAudio||!currentTrackId||countdownActive)return;const c=getActiveCue(currentTrackId,currentAudio.currentTime||0),k=cueKey(c);if(k===activeCueKey)return;
- const isAshan=currentTrackId.startsWith('thin-smoke-');
- 
- if(!c){clearCueDisplay();return}
+    // Render two curled satin ribbons once. Only their transforms move during narration.
+    let spiralTextures;
+    function makeSpiralTexture(arm){
+      const canvas=document.createElement('canvas');
+      canvas.width=canvas.height=1120;
+      const ctx=canvas.getContext('2d');
+      ctx.translate(560,560);
+      ctx.rotate(arm*Math.PI-.68);
+      const turns=3.85*Math.PI, points=[];
+      for(let i=0;i<=400;i++){
+        const t=i/400, a=t*turns;
+        const r=52+37*a+7*Math.sin(a*2+.4);
+        const width=(39+18*t)*Math.sqrt(Math.min(1,t*15,(1-t)*11));
+        points.push([Math.cos(a),Math.sin(a),r,width]);
+      }
+      function path(offset){
+        ctx.beginPath();
+        for(const [x,y,r,w] of points){
+          const d=r+w*offset;
+          ctx.lineTo(x*d,y*d);
+        }
+      }
+      const palette=arm
+        ? ['#185d57','#408f77','#95cba2','#d8edbf','#fff9dd','#c6e6b5','#73b989','#327f67','#1b665c']
+        : ['#105a68','#238c97','#6bcdc9','#b1efdc','#fffce8','#92e7d8','#42b9b7','#1c8995','#115a72'];
+      const stops=[-1,-.91,-.64,-.43,-.33,-.23,.27,.82,1];
+      const colors=palette.map(hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)));
+      ctx.lineJoin='round';
+      for(let j=0;j<=128;j++){
+        const x=j/64-1;
+        const k=stops.findIndex((v,i)=>i>0 && v>=x);
+        const f=(x-stops[k-1])/(stops[k]-stops[k-1]);
+        const col=colors[k].map((v,i)=>Math.round(v*f+colors[k-1][i]*(1-f)));
+        ctx.strokeStyle='rgb('+col.join(',')+')';
+        ctx.lineWidth=2.5;
+        path(x);ctx.stroke();
+      }
+      const glint=ctx.createLinearGradient(-230,-480,280,440);
+      glint.addColorStop(0,'#fffee9a3');glint.addColorStop(.36,'#f7fff633');
+      glint.addColorStop(.7,'#14645b12');glint.addColorStop(1,'#14636050');
+      ctx.globalCompositeOperation='source-atop';
+      ctx.fillStyle=glint;ctx.fillRect(-800,-800,1600,1600);
+      return canvas;
+    }
+    function createSpiralArt(){
+      if(!spiralTextures)spiralTextures=[0,1].map(makeSpiralTexture);
+      const art=document.createElement('div');
+      art.className='ashan-art spiral-art';art.setAttribute('aria-hidden','true');
+      const coil=document.createElement('div');coil.className='spiral-pair';
+      for(const texture of spiralTextures){
+        const layer=texture.cloneNode();
+        layer.getContext('2d').drawImage(texture,0,0);
+        coil.append(layer);
+      }
+      art.append(coil);
+      return art;
+    }
+
+    function ashanSceneKey(c){return c.spiral ? (c.inner?'inner':'spirals') : c.src}
+    function ashanSceneEnd(list,c){
+      let i=list.indexOf(c);
+      while(i+1<list.length && ashanSceneKey(list[i+1])===ashanSceneKey(c))i++;
+      return i;
+    }
+    function warmNextScene(c){
+      if(!c)return;
+      if(c.spiral){
+        if(!spiralTextures){
+          const warm=()=>{if(!spiralTextures && currentTrackId.startsWith('thin-smoke-'))spiralTextures=[0,1].map(makeSpiralTexture)};
+          if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:1500});else setTimeout(warm,180);
+        }
+      }else{
+        const image=new Image();image.src=c.src;
+        if(image.decode)image.decode().catch(()=>{});
+      }
+    }
+    function createAshanScene(c){
+      const scene=document.createElement('div');
+      scene.className='ashan-layer';
+      scene.dataset.scene=ashanSceneKey(c);
+      const art=c.spiral?createSpiralArt():new Image();
+      if(!c.spiral){
+        art.className='ashan-art cue-image';
+        art.alt=c.alt||'המחשה לתרגול עש״ן ד״ק';
+        art.src=c.src;
+      }
+      if(c.waiting || c.inner){
+        scene.classList.add('ashan-full');
+        scene.append(art);
+        if(c.inner){
+          const prompt=document.createElement('strong');
+          prompt.className='ashan-thought';scene.append(prompt);
+        }
+      }else{
+        scene.innerHTML='<div class="cue-content text-image-content cue-figure ashan-figure"><div class="cue-image-wrap"></div><div class="cue-caption ashan-caption"><div class="cue-instruction"></div></div></div>';
+        scene.querySelector('.cue-image-wrap').append(art);
+      }
+      return scene;
+    }
+    function updateAshanText(scene,c){
+      if(c.waiting)return;
+      if(c.inner){
+        scene.querySelector('.ashan-thought').textContent=c.text;
+        return;
+      }
+      const figure=scene.querySelector('.ashan-figure');
+      figure.querySelector('.cue-instruction').textContent=c.text;
+      const label=figure.querySelector('.ashan-name');
+      if(!c.acronym && label)label.remove();
+      if(c.acronym && !label){
+        const el=document.createElement('strong');el.className='ashan-name';
+        el.innerHTML='עש״ן<br>ד״ק';figure.querySelector('.cue-image-wrap').append(el);
+      }
+      const steps=figure.querySelector('.smoke-steps')||buildAshanSteps();
+      if(!steps.parentNode)figure.prepend(steps);
+      steps.querySelectorAll('span').forEach((item,i)=>{
+        const current=i+1===c.step;
+        item.classList.toggle('selected',current);
+        if(current)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
+      });
+    }
+
+    // Captions follow the spoken cue. Consecutive cues with the same artwork share a layer.
+    function showAshanCue(c){
+      const list=cuesByTrack[currentTrackId];
+      let scene=cueStage.querySelector('.ashan-layer:not(.outgoing)');
+      if(!scene || scene.dataset.scene!==ashanSceneKey(c)){
+        const end=ashanSceneEnd(list,c);
+        const next=createAshanScene(c);
+        const span=parseCueTime(list[end].end)-parseCueTime(c.start);
+        const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const counting=c.step===2 && scene?.dataset.scene.endsWith('ashan-wait.webp');
+        const duration=reduced?0:Math.min(counting?1250:2400,span*620);
+        cueStage.querySelector('.outgoing')?.remove();
+        const prior=scene;
+        if(prior){
+          prior.classList.add('outgoing');
+          prior.setAttribute('aria-hidden','true');
+        }
+        scene=next;
+        cueStage.append(scene);
+        const incoming=scene.querySelector('.ashan-art');
+        const fade=()=>{
+          if(!scene.isConnected || scene.classList.contains('outgoing'))return;
+          const options={duration,easing:counting?'cubic-bezier(.19,.56,.44,1)':'cubic-bezier(.42,0,.58,1)'};
+          if(duration){
+            incoming.animate([{opacity:0},{opacity:1}],options);
+            if(prior){
+              const old=prior.querySelector('.ashan-art');
+              const exit=old.animate([{opacity:getComputedStyle(old).opacity},{opacity:0}],{...options,fill:'forwards'});
+              exit.onfinish=()=>prior.remove();
+            }
+          }else prior?.remove();
+          incoming.style.visibility='';
+        };
+        if(incoming instanceof HTMLImageElement && !incoming.complete){
+          incoming.style.visibility='hidden';
+          incoming.onload=incoming.onerror=fade;
+        }else fade();
+        warmNextScene(list[end+1]);
+      }
+      updateAshanText(scene,c);
+      cueStage.classList.add('active','ashan-stage');
+    }
+
+    function fadeAshanTail(c){
+      const list=cuesByTrack[currentTrackId];
+      if(!c || (!c.waiting && c!==list[list.length-1]))return;
+      const art=cueStage.querySelector('.ashan-layer:not(.outgoing) .ashan-art');
+      if(!art)return;
+      const left=parseCueTime(c.end)-currentAudio.currentTime;
+      const x=Math.min(1,Math.max(0,left/(c.waiting?1.55:1.65)));
+      const alpha=x*x*(3-2*x);
+      art.style.opacity=String(alpha);
+    }
+
+    function buildAshanSteps(){
+ const steps=document.createElement('div');steps.className='smoke-steps';
+ const names=['עצור','שרירים','נשימות','דיבור פנימי','קדימה'];
+ for(const start of [0,3]){
+   const group=document.createElement('div');
+   group.className='step-group';
+   names.slice(start,start+3).forEach((name,i)=>{
+     const el=document.createElement('span');
+     const initial=document.createElement('strong');
+     initial.textContent=name[0];
+     el.append(initial,name.slice(1));
+
+     group.append(el);
+   });
+   steps.append(group);
+ }
+ return steps;
+    }
+    function updateCueDisplay(){if(!cueStage||!currentAudio||!currentTrackId||countdownActive)return;const c=getActiveCue(currentTrackId,currentAudio.currentTime||0),k=cueKey(c);
+ if(!c){if(activeCueKey)clearCueDisplay();return}
+ if(currentTrackId.startsWith('thin-smoke-')){
+   if(k!==activeCueKey){showAshanCue(c);activeCueKey=k}
+   fadeAshanTail(c);
+   return;
+ }
+ if(k===activeCueKey)return;
  if(c.type==='text'){
    const last=cueStage.querySelector('.cue-text-only');
    if(last)last.textContent=c.text;
@@ -2103,42 +2336,26 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
  }
  {
  activeCueKey=k;
- if(c.step===1 && !cueStage.dataset.waitPreloaded){const w=new Image();w.src='assets/cue-images/ashan-wait.webp';cueStage.dataset.waitPreloaded='1';}
  const prior=cueStage.querySelector('img');
- const label=cueStage.querySelector('.ashan-name');
- if(!c.acronym&&label)label.remove();
- if(prior?.getAttribute('src')!==c.src || Boolean(cueStage.querySelector('.image-only-content'))!==(c.type==='image') || Boolean(cueStage.querySelector('.inner-sea'))!==Boolean(c.inner)){
+ if(prior?.getAttribute('src')!==c.src || Boolean(cueStage.querySelector('.image-only-content'))!==(c.type==='image')){
    cueStage.innerHTML=buildCueMarkup(c);
    const next=cueStage.querySelector('img');
-   if(c.waiting) {const preload=new Image();preload.src='assets/cue-images/ashan-woman-tension314.jpg';}
-   if(prior&&next&&!c.waiting&&!prior.src.endsWith('ashan-wait.webp')){
+
+   if(prior&&next){
      const box=next.parentElement;
      box.style.position='relative';
      Object.assign(prior.style,{position:'absolute',inset:'0',margin:'auto',zIndex:'2'});
      box.append(prior);
      const fade=()=>{
        if(!box.isConnected)return;
-       const anim=prior.animate([{opacity:1},{opacity:0}],{duration:prior.src.endsWith('ashan-wait.webp')?300:950,easing:'ease-in-out',fill:'forwards'});
+       const anim=prior.animate([{opacity:1},{opacity:0}],{duration:950,easing:'ease-in-out',fill:'forwards'});
        anim.onfinish=()=>prior.remove();
      };
      if(next.complete)fade();else next.addEventListener('load',fade,{once:true});
    }
  }
- cueStage.classList.remove('leaving');cueStage.classList.add('active');if(c.inner){
- ;
- let panel=cueStage.querySelector('.inner-sea');
- if(!panel){
- panel=document.createElement('div');panel.className='inner-sea';
- panel.innerHTML='<strong></strong>';
- for(let i=0;i<4;i++){
- const pts=Array.from({length:220},(_,k)=>[50+k*.21*Math.cos(k*.073),50+k*.21*Math.sin(k*.073)].join(',')).join(' ');
- panel.insertAdjacentHTML('beforeend','<svg viewBox="0 0 100 100" aria-hidden="true"><polyline points="'+pts+'" stroke="white" stroke-width="0.85" fill="none"/></svg>');
- }
- cueStage.append(panel);
- }
- panel.querySelector('strong').textContent=c.text;return;
- }
- if(c.waiting||c.type==='image')return;
+ cueStage.classList.remove('leaving');cueStage.classList.add('active');
+ if(c.type==='image')return;
  const figure=cueStage.querySelector('.text-image-content');
  figure.classList.add('cue-figure');
  let caption=figure.querySelector('.cue-caption');
@@ -2151,36 +2368,9 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
  instruction.className='cue-instruction';
  instruction.textContent=c.text;
  caption.replaceChildren(instruction);
- if(!isAshan)return;
- caption.classList.add('ashan-caption');
- if(c.acronym&&!label){
- const el=document.createElement('strong');el.className='ashan-name';el.innerHTML='עש״ן<br>ד״ק';
- el.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(255,250,240,.90);color:#153f48;font-size:clamp(23px,min(8vw,8vh),54px);line-height:1.1;white-space:nowrap;border-radius:20px;padding:.18em .5em;z-index:3';
- figure.querySelector('.cue-image-wrap').append(el);el.animate([{opacity:0},{opacity:1}],{duration:850});
- }
- const steps=document.createElement('div');steps.className='smoke-steps';
- const names=['עצור','שרירים','נשימות','דיבור פנימי','קדימה'];
- for(const start of [0,3]){
-   const group=document.createElement('div');
-   group.className='step-group';
-   names.slice(start,start+3).forEach((name,i)=>{
-     const el=document.createElement('span');
-     const initial=document.createElement('strong');
-     initial.textContent=name[0];
-     el.append(initial,name.slice(1));
-     if(c.step===start+i+1){el.className='selected';el.setAttribute('aria-current','step');}
-     group.append(el);
-   });
-   steps.append(group);
- }
- figure.classList.add('ashan-figure');
- const previousSteps=figure.querySelector('.smoke-steps');
- if(previousSteps)previousSteps.replaceWith(steps);
- else figure.prepend(steps);
- return;
  }
  }
- function clearCueDisplay(){if(!cueStage)return;activeCueKey='';cueStage.innerHTML='';cueStage.classList.remove('active','leaving');}
+ function clearCueDisplay(){if(!cueStage)return;activeCueKey='';cueStage.innerHTML='';cueStage.classList.remove('active','leaving','ashan-stage');}
     function hideEndOverlay(){if(endOverlay)endOverlay.classList.remove('active')}function showEndScreen(){bodyEl.classList.add('playing');visualizer.classList.add('active');hideCountdownOverlay();setVisualizerControls('ended');vizPlay.classList.add('hidden');vizPause.classList.add('hidden');vizStop.classList.add('hidden');stopBreathCoach();stopTimerDisplay(true);clearCueDisplay();resetProgressDisplay();vizCenter.textContent='התרגול הסתיים';vizPauseMessage.textContent='';vizPauseMessage.classList.remove('active');if(endOverlay)endOverlay.classList.add('active');releaseWakeLock()}function returnToMainPracticePage(){hideEndOverlay();hideVisualizer()}function markCardSelectedFromButton(button){const card=button?button.closest('.card'):null;if(!card||card.classList.contains('card-disabled'))return;card.classList.add('card-selecting');setTimeout(()=>card.classList.remove('card-selecting'),260)}
     function resetCountdownVisualState(){
       if(countdownNumber){
