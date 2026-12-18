@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 322 | שחזור האיורים המקוריים של ההרפיות | 18.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=322 -->
+<!-- INDEX_VERSION: 323 | דילוג על הספירה ומיקום שלבי עש״ן ד״ק | 18.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=323 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="322" />
+  <meta name="app-version" content="323" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -1498,16 +1498,16 @@
   padding:8px 6px 10px;font-size:20px;font-size:clamp(16px,min(5.6cqw,3.9cqh),30px);
   font-weight:800;line-height:1.2;text-align:center;text-wrap:balance
 }
-.cue-caption .smoke-steps{
+.ashan-figure .smoke-steps{
   font-size:clamp(22px,6vw,34px);font-size:min(clamp(22px,6vw,34px),8.6cqw);line-height:1.2;white-space:nowrap;
   flex-direction:column;align-items:center;gap:3px;margin-bottom:6px
 }
-.cue-caption .step-group{display:flex;gap:.38em;justify-content:center}
-.cue-caption .smoke-steps span{padding:.1em .2em;border-radius:.38em}
+.ashan-figure .step-group{display:flex;gap:.38em;justify-content:center}
+.ashan-figure .smoke-steps span{padding:.1em .2em;border-radius:.38em}
 .cue-instruction{display:grid;align-items:center;min-height:2.4em}
 @container (max-height:490px){
   .cue-caption{padding:4px}
-  .cue-caption .smoke-steps{margin-bottom:3px}
+  .ashan-figure .smoke-steps{margin-bottom:3px}
 }
 @media(min-width:721px){
   .visualizer .viz-core{min-width:0;min-height:0;width:min(calc(100vw - 370px),1078px);height:min(calc(100dvh - 8px),1078px,calc(120vw - 240px))}
@@ -1523,11 +1523,11 @@
   .visualizer .viz-main-row :is(.viz-title,.viz-timer){white-space:normal;text-align:center}
   .visualizer .viz-main-row .viz-controls{align-self:center}
   .visualizer .viz-main-row .viz-visual-area{width:auto!important;height:100%!important;min-width:0}
-  .cue-caption .smoke-steps{line-height:1.1}
+  .ashan-figure .smoke-steps{line-height:1.1}
 } 
 @media(max-height:480px){
-  .cue-caption .smoke-steps span{padding:.05em .12em}
-  .cue-caption .step-group{gap:.3em}
+  .ashan-figure .smoke-steps span{padding:.05em .12em}
+  .ashan-figure .step-group{gap:.3em}
 }
 
 .cue-caption{overflow-wrap:anywhere;padding-inline:clamp(7px,2.4cqw,24px);line-height:1.28}
@@ -1535,15 +1535,89 @@
 .cue-text-only{direction:rtl}
 .visualizer .cue-stage .image-only-content img{object-fit:contain!important}
 @media(prefers-reduced-motion:reduce){.inner-sea,.inner-sea svg{animation:none}}
+/* Keep the button reachable throughout the countdown and music. */
+.viz-core .countdown-overlay{
+  display:flex;flex-direction:column;container-type:size;opacity:0;visibility:hidden;
+  transition:opacity .55s ease,visibility 0s linear .55s
+}
+.viz-core .countdown-overlay.active{opacity:1;visibility:visible;transition:opacity .24s ease}
+.countdown-overlay .countdown-card{padding-bottom:30px;max-width:90%;flex:none}
+.countdown-overlay .countdown-image{max-height:34cqh}
+.countdown-overlay :is(.countdown-number,.countdown-wait-icon){height:clamp(62px,15cqh,112px);margin-block:0}
+.countdown-overlay .countdown-number{font-size:clamp(62px,15cqh,112px)}
+.countdown-overlay .countdown-wait-icon{width:clamp(62px,15cqh,112px)}
+.start-now{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;direction:rtl;
+  min-width:150px;min-height:54px;margin-top:-17px;padding:10px 28px;
+  font:inherit;font-size:1.3rem;font-weight:800;line-height:1.2;color:white;
+  background:linear-gradient(115deg,#227980,#185d68);border:2px solid #f4fffe;border-radius:50px;
+  position:relative;box-shadow:0 7px 21px #16475c47;cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;pointer-events:none;
+  transition:transform .2s,opacity .48s ease
+}
+.countdown-overlay.active .start-now:enabled{pointer-events:auto}
+.start-now:disabled{opacity:0}
+.start-now:focus-visible{outline:3px solid #124659;outline-offset:4px}
+.start-now:active{transform:scale(.96)}
+@container (max-height:490px){
+  .countdown-overlay .countdown-card{width:min(78cqw,300px);padding:10px 12px 19px}
+  .countdown-overlay .countdown-image{height:32cqh;margin-bottom:6px}
+  .countdown-overlay .countdown-text{font-size:1.2rem;margin-bottom:3px}
+  .start-now{min-height:46px;min-width:132px;margin-top:-12px;font-size:1.15rem}
+}
+@container (max-height:330px){
+  .countdown-overlay .countdown-image{height:min(22cqh,78px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .viz-core .countdown-overlay,.viz-core .countdown-overlay.active,.start-now{transition:none}
+}
+/* Separate the step guide from the spoken instruction. */
+.ashan-figure .smoke-steps{
+  flex:none;width:100%;background:#f4fcfbe8;direction:rtl;align-items:center;
+  padding:8px 10px;margin:0;line-height:1.2;color:#2b5359;font-weight:750;
+  font-size:min(clamp(22px,6vw,34px),8.1cqw)
+}
+.ashan-figure .step-group{align-items:center}
+.ashan-figure .smoke-steps span{display:block;padding:.09em .22em}
+.ashan-figure .smoke-steps .selected{background:#166865;color:white}
+.ashan-figure .cue-image-wrap{direction:rtl}
+@container (max-height:470px){
+  .ashan-figure .smoke-steps{padding:4px 6px}
+}
+@media (max-width:720px){
+  .ashan-figure .smoke-steps{padding-left:43px;padding-right:6px;font-size:min(clamp(22px,6vw,34px),7.65cqw)}
+  .ashan-figure .step-group{gap:.26em}
+}
+@container ((min-width:530px) and (min-aspect-ratio:1/1)) or ((min-width:350px) and (min-aspect-ratio:11/10)){
+  .cue-stage .text-image-content.cue-figure.ashan-figure{
+    display:grid!important;direction:ltr;
+    grid-template-areas:"photo steps" "caption caption";
+    grid-template-columns:minmax(0,1fr) clamp(132px,28cqw,255px);
+    grid-template-rows:minmax(0,1fr) auto;align-items:stretch!important
+  }
+  .cue-stage .text-image-content.cue-figure.ashan-figure .cue-image-wrap{
+    grid-area:photo;height:100%!important;min-width:0
+  }
+  .ashan-figure .cue-caption{grid-area:caption}
+  .ashan-figure .smoke-steps{
+    grid-area:steps;align-self:center;justify-self:center;width:93%;
+    font-size:clamp(18px,min(3.7cqw,7.2cqh),34px);gap:clamp(3px,1.6cqh,14px);
+    border-radius:20px;box-shadow:0 5px 17px #15596310;
+    padding:clamp(6px,2.1cqh,18px) 5%;background:#f6fffdd9
+  }
+  .ashan-figure .step-group{display:contents}
+  .ashan-figure .smoke-steps span{width:100%;text-align:center;padding:.18em 0;line-height:1.18}
+}
+
 </style></head>
 <body>
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=322" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=323" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 322 | 18.12.2026</div>
+        <div class="version-line">גרסה 323 | 18.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -1561,13 +1635,14 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=322" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=323" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
-    <div class="viz-layout"><div class="viz-main-row"><div class="viz-side"><div class="remote-box"><div class="remote-label">שלט נגן</div><div class="viz-info"><div class="viz-title" id="vizCenter">לא מתנגן כעת</div><div class="viz-timer" id="vizTimer">00:00 / 00:00</div></div><a id="directRecording" hidden target="_blank" rel="noopener">פתיחת ההקלטה בנגן של המכשיר</a><div class="viz-controls"><button class="viz-btn hidden" id="vizPlay" type="button" aria-label="המשך">▶</button><button class="viz-btn" id="vizPause" type="button" aria-label="השהה">❚❚</button><button class="viz-btn" id="vizStop" type="button" aria-label="עצור">■</button></div><div class="remote-progress"><input class="progress-range" id="progressRange" type="range" min="0" max="1000" value="0" step="1" aria-label="פס התקדמות" /><div class="remote-progress-times"><span class="progress-time" id="progressCurrent">00:00</span><span class="progress-time" id="progressDuration">00:00</span></div></div><div class="viz-pause-message" id="vizPauseMessage"></div></div></div><div class="viz-visual-area"><div class="viz-core"><button class="viz-close" id="vizClose" type="button" aria-label="סגור ועצור">×</button><div class="viz-ring r1"></div><div class="viz-ring r2"></div><div class="viz-ring r3"></div><div class="viz-ring r4"></div><div class="viz-center"><div class="cue-stage" id="cueStage" aria-live="polite"></div><div class="breath-coach" id="breathCoach"><div class="breath-phase" id="breathPhase">שאיפה דרך האף</div><div class="breath-instruction" id="breathInstruction">הבטן עולה קלות</div><div class="breath-circle" id="breathCircle"><div class="breath-count" id="breathCount">3</div></div></div></div><div class="countdown-overlay" id="countdownOverlay" aria-live="polite"><div class="countdown-card"><img class="countdown-image" src="assets/breathing-scene.jpg" alt="איור נשימה והרפיה" /><div class="countdown-text">מיד מתחילים</div><div class="countdown-number" id="countdownNumber">3</div><div class="countdown-wait-icon" id="countdownWaitIcon" aria-hidden="true">✦</div></div></div><div class="end-overlay" id="endOverlay" aria-live="polite"><div class="end-card"><div class="end-title">תודה שתרגלתם</div><button class="end-button" id="endBackButton" type="button">חזרה לעמוד התרגול הראשי</button></div></div></div></div></div></div>
+    <div class="viz-layout"><div class="viz-main-row"><div class="viz-side"><div class="remote-box"><div class="remote-label">שלט נגן</div><div class="viz-info"><div class="viz-title" id="vizCenter">לא מתנגן כעת</div><div class="viz-timer" id="vizTimer">00:00 / 00:00</div></div><a id="directRecording" hidden target="_blank" rel="noopener">פתיחת ההקלטה בנגן של המכשיר</a><div class="viz-controls"><button class="viz-btn hidden" id="vizPlay" type="button" aria-label="המשך">▶</button><button class="viz-btn" id="vizPause" type="button" aria-label="השהה">❚❚</button><button class="viz-btn" id="vizStop" type="button" aria-label="עצור">■</button></div><div class="remote-progress"><input class="progress-range" id="progressRange" type="range" min="0" max="1000" value="0" step="1" aria-label="פס התקדמות" /><div class="remote-progress-times"><span class="progress-time" id="progressCurrent">00:00</span><span class="progress-time" id="progressDuration">00:00</span></div></div><div class="viz-pause-message" id="vizPauseMessage"></div></div></div><div class="viz-visual-area"><div class="viz-core"><button class="viz-close" id="vizClose" type="button" aria-label="סגור ועצור">×</button><div class="viz-ring r1"></div><div class="viz-ring r2"></div><div class="viz-ring r3"></div><div class="viz-ring r4"></div><div class="viz-center"><div class="cue-stage" id="cueStage" aria-live="polite"></div><div class="breath-coach" id="breathCoach"><div class="breath-phase" id="breathPhase">שאיפה דרך האף</div><div class="breath-instruction" id="breathInstruction">הבטן עולה קלות</div><div class="breath-circle" id="breathCircle"><div class="breath-count" id="breathCount">3</div></div></div></div><div class="countdown-overlay" id="countdownOverlay" aria-live="polite"><div class="countdown-card"><img class="countdown-image" src="assets/breathing-scene.jpg" alt="איור נשימה והרפיה" /><div class="countdown-text">מיד מתחילים</div><div class="countdown-number" id="countdownNumber">3</div><div class="countdown-wait-icon" id="countdownWaitIcon" aria-hidden="true">✦</div></div>
+<button id="startNow" class="start-now" type="button" disabled aria-label="התחל את ההרפיה עכשיו, ללא המתנה לספירה"><svg width="17" height="18" viewBox="0 0 17 18" fill="currentColor" aria-hidden="true"><path d="M2 2.5Q2 .5 4 1.5L15 8Q17 9 15 10L4 16.5Q2 17.5 2 15.5Z"/></svg>התחל</button></div><div class="end-overlay" id="endOverlay" aria-live="polite"><div class="end-card"><div class="end-title">תודה שתרגלתם</div><button class="end-button" id="endBackButton" type="button">חזרה לעמוד התרגול הראשי</button></div></div></div></div></div></div>
   </div>
   <script>
-    const APP_VERSION='322';
+    const APP_VERSION='323';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -1903,7 +1978,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=322');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=323');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -2002,7 +2077,11 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
    });
    steps.append(group);
  }
- caption.prepend(steps);return;
+ figure.classList.add('ashan-figure');
+ const previousSteps=figure.querySelector('.smoke-steps');
+ if(previousSteps)previousSteps.replaceWith(steps);
+ else figure.prepend(steps);
+ return;
  }
  }
  function clearCueDisplay(){if(!cueStage)return;activeCueKey='';cueStage.innerHTML='';cueStage.classList.remove('active','leaving');}
@@ -2032,13 +2111,13 @@ function showCountdownOverlay(n=3){if(countdownNumber){countdownNumber.textConte
     function showCountdownWaitIcon(){
       if(!countdownWaitIcon)return;
       countdownNumber.classList.add('dissolve-out');
-      setTimeout(()=>{
+      countdownTimeouts.push(setTimeout(()=>{
         if(!countdownActive)return;
         countdownNumber.style.display='none';
         countdownWaitIcon.style.display='flex';
         countdownWaitIcon.classList.remove('leaving');
-        requestAnimationFrame(()=>countdownWaitIcon.classList.add('active'));
-      },460);
+        requestAnimationFrame(()=>{if(countdownActive && countdownWaitIcon.style.display==='flex')countdownWaitIcon.classList.add('active')});
+      },460));
     }
 
     function fadeOutCountdownWaitIconThen(done){
@@ -2048,10 +2127,10 @@ function showCountdownOverlay(n=3){if(countdownNumber){countdownNumber.textConte
       }
       countdownWaitIcon.classList.add('leaving');
       countdownWaitIcon.classList.remove('active');
-      setTimeout(()=>{
+      countdownTimeouts.push(setTimeout(()=>{
         hideCountdownWaitIcon();
         if(typeof done==='function')done();
-      },760);
+      },760));
     }
 
 function startCountdownMusic(){
@@ -2077,7 +2156,7 @@ function startCountdownMusic(){
       }catch(e){}
     }
 
-function clearCountdown(){countdownActive=false;countdownTimeouts.forEach(t=>clearTimeout(t));countdownTimeouts=[];stopCountdownMusic();resetCountdownVisualState();hideCountdownOverlay()}function applyTrackVolumePolicy(){if(!currentAudio)return;if(countdownActive){currentAudio.muted=true;currentAudio.volume=0;return}currentAudio.muted=false;currentAudio.volume=1}
+function clearCountdown(){finishIntro=null;startNow.disabled=true;countdownActive=false;countdownTimeouts.forEach(t=>clearTimeout(t));countdownTimeouts=[];stopCountdownMusic();resetCountdownVisualState();hideCountdownOverlay()}function applyTrackVolumePolicy(){if(!currentAudio)return;if(countdownActive){currentAudio.muted=true;currentAudio.volume=0;return}currentAudio.muted=false;currentAudio.volume=1}
     function updateProgressDisplay(){if(!currentAudio)return;const e=currentAudio.currentTime||0,d=currentAudio.duration||0;progressCurrent.textContent=formatTime(e);progressDuration.textContent=formatTime(d);if(!isSeeking&&Number.isFinite(d)&&d>0)progressRange.value=String(Math.round(e/d*1000));if(!Number.isFinite(d)||d<=0)progressRange.value='0'}function resetProgressDisplay(){progressRange.value='0';progressCurrent.textContent='00:00';progressDuration.textContent='00:00'}function updateTimerDisplay(){if(!vizTimer||!currentAudio||countdownActive)return;vizTimer.textContent=`${formatTime(currentAudio.currentTime||0)} / ${formatTime(currentAudio.duration||0)}`;applyTrackVolumePolicy();updateProgressDisplay();updateCueDisplay()}function startCueChecking(){stopCueChecking();updateCueDisplay();cueCheckInterval=setInterval(updateCueDisplay,currentTrackId.startsWith('thin-smoke-')?65:450)}function stopCueChecking(){clearInterval(cueCheckInterval);cueCheckInterval=null}function startTimerDisplay(){stopTimerDisplay(false);updateTimerDisplay();timerInterval=setInterval(updateTimerDisplay,1000);startCueChecking()}function stopTimerDisplay(clear=true){clearInterval(timerInterval);timerInterval=null;stopCueChecking();if(clear){vizTimer.textContent='00:00 / 00:00';resetProgressDisplay()}}
     function setIdle(a){const btn=document.querySelector(`[data-audio="${a.id}"]`),st=document.getElementById(`status-${a.id}`),available=a.dataset.available==='true';if(btn){btn.textContent=available?'▶︎ נגן':'בהכנה';btn.disabled=!available;btn.classList.toggle('disabled',!available)}if(st)st.textContent=available?'מוכן':'בהכנה'}function getButtonForAudio(a){return document.querySelector(`[data-audio="${a.id}"]`)}function getStatusForAudio(a){return document.getElementById(`status-${a.id}`)}function markAudioReady(a){if(a.dataset.configStatus==='ready')a.dataset.available='true';setIdle(a)}function markAudioPreparing(a){a.dataset.available='false';const btn=getButtonForAudio(a),st=getStatusForAudio(a);if(btn){btn.disabled=true;btn.classList.add('disabled')}if(st)st.textContent='בהכנה'}
     function resetBreathCircleAnimation(m){breathCircle.classList.remove('inhale','exhale');void breathCircle.offsetWidth;breathCircle.classList.add(m)}function renderBreathCoach(){if(breathPhaseMode==='inhale'){breathPhase.textContent='שאיפה דרך האף';breathInstruction.textContent='הבטן עולה קלות'}else{breathPhase.textContent='נשיפה דרך הפה';breathInstruction.textContent='הבטן יורדת'}breathCount.textContent=String(breathSecondsLeft);resetBreathCircleAnimation(breathPhaseMode)}function stopBreathCoach(){clearInterval(breathTimer);breathTimer=null;breathCoach.classList.remove('active');breathCircle.classList.remove('inhale','exhale')}function startBreathCoach(){stopBreathCoach();breathCoach.classList.add('active');breathPhaseMode='inhale';breathSecondsLeft=3;renderBreathCoach();breathTimer=setInterval(()=>{breathSecondsLeft-=1;if(breathSecondsLeft<=0){if(breathPhaseMode==='inhale'){breathPhaseMode='exhale';breathSecondsLeft=4}else{breathPhaseMode='inhale';breathSecondsLeft=3}renderBreathCoach()}else breathCount.textContent=String(breathSecondsLeft)},1000)}function updateBreathCoachForTitle(title){stopBreathCoach()}
@@ -2128,7 +2207,28 @@ function clearCountdown(){countdownActive=false;countdownTimeouts.forEach(t=>cle
       fadeOutCountdownWaitIconThen(onComplete);
     }
 
-function startCountdownSequence(onComplete=beginPlaybackAfterCountdownMusic){startCountdownMusic();showCountdownOverlay(3);const a=setTimeout(()=>{if(countdownActive)dissolveCountdownTo(2)},COUNTDOWN_STEP_MS),b=setTimeout(()=>{if(countdownActive)dissolveCountdownTo(1)},COUNTDOWN_STEP_MS*2),c=setTimeout(()=>{if(countdownActive)startPlaybackAfterCountdown(onComplete)},COUNTDOWN_STEP_MS*3);countdownTimeouts.push(a,b,c)}function isAppleMobile(){
+    const startNow=document.getElementById('startNow');
+    let finishIntro=null;
+    startNow.addEventListener('click',()=>finishIntro?.());
+    function startCountdownSequence(onComplete=beginPlaybackAfterCountdownMusic){
+      // Both the button and natural completion pass through the same one-shot callback.
+      const complete=()=>{
+        if(!countdownActive || finishIntro!==complete)return;
+        finishIntro=null;
+        startNow.disabled=true;
+        onComplete();
+      };
+      finishIntro=complete;
+      startNow.disabled=false;
+      startCountdownMusic();
+      showCountdownOverlay(3);
+      countdownTimeouts.push(
+        setTimeout(()=>dissolveCountdownTo(2),COUNTDOWN_STEP_MS),
+        setTimeout(()=>dissolveCountdownTo(1),COUNTDOWN_STEP_MS*2),
+        setTimeout(()=>startPlaybackAfterCountdown(complete),COUNTDOWN_STEP_MS*3)
+      );
+    }
+    function isAppleMobile(){
       return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
         (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
     }
