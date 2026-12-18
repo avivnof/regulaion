@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 321 | עיצוב אחיד לכל ההרפיות ושתי שורות קבועות לשלבי עש״ן ד״ק | 18.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=321 -->
+<!-- INDEX_VERSION: 322 | שחזור האיורים המקוריים של ההרפיות | 18.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=322 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="321" />
+  <meta name="app-version" content="322" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -1532,19 +1532,18 @@
 
 .cue-caption{overflow-wrap:anywhere;padding-inline:clamp(7px,2.4cqw,24px);line-height:1.28}
 .cue-instruction{direction:rtl;white-space:normal;text-wrap:balance}
-.muscle-focus{position:absolute;inset:0;width:100%;height:100%;stroke:#24e2da;stroke-linecap:round;fill:none;filter:blur(4px);animation:appear320 .8s ease}
 .cue-text-only{direction:rtl}
 .visualizer .cue-stage .image-only-content img{object-fit:contain!important}
-@media(prefers-reduced-motion:reduce){.muscle-focus,.inner-sea,.inner-sea svg{animation:none}}
+@media(prefers-reduced-motion:reduce){.inner-sea,.inner-sea svg{animation:none}}
 </style></head>
 <body>
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=321" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=322" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 321 | 18.12.2026</div>
+        <div class="version-line">גרסה 322 | 18.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -1562,13 +1561,13 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=321" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=322" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-side"><div class="remote-box"><div class="remote-label">שלט נגן</div><div class="viz-info"><div class="viz-title" id="vizCenter">לא מתנגן כעת</div><div class="viz-timer" id="vizTimer">00:00 / 00:00</div></div><a id="directRecording" hidden target="_blank" rel="noopener">פתיחת ההקלטה בנגן של המכשיר</a><div class="viz-controls"><button class="viz-btn hidden" id="vizPlay" type="button" aria-label="המשך">▶</button><button class="viz-btn" id="vizPause" type="button" aria-label="השהה">❚❚</button><button class="viz-btn" id="vizStop" type="button" aria-label="עצור">■</button></div><div class="remote-progress"><input class="progress-range" id="progressRange" type="range" min="0" max="1000" value="0" step="1" aria-label="פס התקדמות" /><div class="remote-progress-times"><span class="progress-time" id="progressCurrent">00:00</span><span class="progress-time" id="progressDuration">00:00</span></div></div><div class="viz-pause-message" id="vizPauseMessage"></div></div></div><div class="viz-visual-area"><div class="viz-core"><button class="viz-close" id="vizClose" type="button" aria-label="סגור ועצור">×</button><div class="viz-ring r1"></div><div class="viz-ring r2"></div><div class="viz-ring r3"></div><div class="viz-ring r4"></div><div class="viz-center"><div class="cue-stage" id="cueStage" aria-live="polite"></div><div class="breath-coach" id="breathCoach"><div class="breath-phase" id="breathPhase">שאיפה דרך האף</div><div class="breath-instruction" id="breathInstruction">הבטן עולה קלות</div><div class="breath-circle" id="breathCircle"><div class="breath-count" id="breathCount">3</div></div></div></div><div class="countdown-overlay" id="countdownOverlay" aria-live="polite"><div class="countdown-card"><img class="countdown-image" src="assets/breathing-scene.jpg" alt="איור נשימה והרפיה" /><div class="countdown-text">מיד מתחילים</div><div class="countdown-number" id="countdownNumber">3</div><div class="countdown-wait-icon" id="countdownWaitIcon" aria-hidden="true">✦</div></div></div><div class="end-overlay" id="endOverlay" aria-live="polite"><div class="end-card"><div class="end-title">תודה שתרגלתם</div><button class="end-button" id="endBackButton" type="button">חזרה לעמוד התרגול הראשי</button></div></div></div></div></div></div>
   </div>
   <script>
-    const APP_VERSION='321';
+    const APP_VERSION='322';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -1863,90 +1862,6 @@
 
 
 async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}}catch(e){wakeLock=null}}async function releaseWakeLock(){if(!wakeLock)return;try{await wakeLock.release()}catch(e){}finally{wakeLock=null}}document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&visualizer.classList.contains('active')&&currentAudio)requestWakeLock()});
-    // Use the same treatment room for the guided portraits. Keep purpose-specific diagrams.
-    const portraits={
-      hello:'02_woman_waving_books_hebrew', eyes:'01_woman_natural_light_books_hebrew',
-      rest:'04-woman-in-sunlit-armchair', calm:'05-woman-peaceful-in-armchair',
-      seated:'06-woman-relaxing-blue-armchair', air:'01-woman-peaceful-warm-living-room',
-      sea:'ashan-waves316', inhale:'11-peaceful-breathing-blue-armchair', exhale:'14-calm-breathing-blue-armchair-exhale',
-      flower:'02-woman-smelling-rose-soft-light', candle:'03-woman-exhaling-toward-candle',
-      pair:'07-guided-breathing-inhale-exhale', count:'10-breathing-steps-3-and-4'
-    };
-    const breathingScenes={
-      'final-breathing-08-rest':'calm','final-breathing-09-rest':'seated','final-breathing-10-rest':'rest',
-      'final-breathing-01-inhale':'inhale','final-breathing-03-inhale':'inhale',
-      'final-breathing-05-exhale':'exhale','final-breathing-06-exhale':'exhale',
-      'nasal-inhale-flower':'flower','gentle-exhale-candle':'candle',
-      'gentle-puff-exhale-turquoise-web':'exhale','breathing-side-by-side':'pair',
-      'breathing-side-by-side_34':'count','breathing-flower-candle-web':'count'
-    };
-    const mindfulnessScenes={
-      'calm-lake-imagery':'rest','seated-chair-looking-window':'eyes','seated-calm-eyes-closed':'calm',
-      'breathing-inhale-air-arrows':'seated','full-body-neck-chest-highlight':'rest',
-      'breathing-exhale-air-arrows':'air','neck-chest-highlight-closeup':'calm',
-      'emotion-clouds-hand-on-chest':'seated','hands-on-chest-and-belly':'air',
-      'guitar-windmill-sketch':'rest','neck-chest-hand-closeup':'calm',
-      'thoughts-river-logs':'sea','thoughts-soft-clouds':'sea','sunset-windmill-sketch':'seated',
-      'blue-hat-windmill-sketch':'calm','colored-windmill-river-sketch':'sea',
-      'mixed-emotions-landscape':'rest','open-eyes-room-awareness':'eyes','intense-emotion-orange-swirl':'hello'
-    };
-    // Restore instructions formerly printed inside the muscle sketches.
-    const muscleCues={
-      'pmr-hands-tight':['hands','נכווץ את שרירי הידיים'],
-      'pmr-legs-tight':['legs','נכווץ את שרירי הרגליים'],
-      'pmr-shoulders-tight':['shoulders','נכווץ כעת את שרירי הכתפיים והשכמות'],
-      'pmr-abdomen-tight':['abdomen','נכווץ בעדינות את הבטן ונמשיך לנשום כרגיל'],
-      'pmr-face-tight':['face','נשים לב שהפנים רפויות ונעימות'],
-      'pmr-relaxed':['','נשים לב למצב הרפוי כעת ונשווה למצב הקודם']
-    };
-    function styleCue(track,cue){
-      if(!cue.src)return cue;
-      const file=cue.src.split('/').pop().split('.')[0];
-      let pose;
-      if(track==='mindfulness'){
-        pose=parseCueTime(cue.start)===0?'hello':mindfulnessScenes[file.replace(/^mindfulness-/,'')];
-      }else if(track==='progressive-muscle-relaxation'){
-        const [focus,caption]=muscleCues[file]||[];
-        if(!cue.text && caption){cue.text=caption;cue.type='text-image';}
-        if(focus && !cue.text.includes('נשחרר'))cue.focus=focus;
-        pose=file==='pmr-hi-guy'?'hello':file==='PMR4'?'air':'rest';
-      }else if(track==='diaphragmatic-breathing-intro'){
-        pose=parseCueTime(cue.start)===0?'hello':breathingScenes[file];
-      }
-      if(pose){
-        cue.src='assets/cue-images/'+portraits[pose]+'.jpg';
-        cue.alt=cue.text;
-      }
-      return cue;
-    }
-    // Coordinates use the same space and alignment as the full 720 x 900 portrait.
-    const muscleShapes={
-      hands:'M263 430 Q347 424 391 458 L401 483 M424 422 Q505 402 535 446',
-      legs:'M385 501 L511 512 Q539 518 546 563 L574 726 M563 494 Q580 501 588 536 L625 695',
-      shoulders:'M170 307 Q174 281 211 278 M275 284 Q302 289 312 315',
-      abdomen:'M262 389 Q293 367 321 393',
-      face:'M216 156 Q237 119 262 150 M233 186 Q253 208 272 191'
-    };
-    function showMuscleFocus(figure,focus){
-      const prior=figure.querySelector('.muscle-focus');
-      if(prior?.dataset.area===focus)return;
-      prior?.remove();
-      if(!muscleShapes[focus])return;
-      const layer=document.createElementNS('http://www.w3.org/2000/svg','svg');
-      layer.setAttribute('viewBox','0 0 720 900');
-      layer.setAttribute('preserveAspectRatio','xMidYMax meet');
-      layer.setAttribute('aria-hidden','true');
-      layer.classList.add('muscle-focus');
-      layer.dataset.area=focus;
-      for(const [width,alpha] of [[72,.13],[50,.22],[26,.30]]){
-        const path=document.createElementNS(layer.namespaceURI,'path');
-        path.setAttribute('d',muscleShapes[focus]);
-        path.setAttribute('stroke-width',width);
-        path.setAttribute('opacity',alpha);
-        layer.append(path);
-      }
-      figure.querySelector('.cue-image-wrap').append(layer);
-    }
     function escapeHtml(v){return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;')}function normalizeCue(c){const t=c.type||(c.src?(c.text?'text-image':'image'):'text');return{type:t,start:String(c.start||'00:00'),end:String(c.end||'00:00'),text:String(c.text||''),src:String(c.src||''),alt:String(c.alt||c.text||'תמונת המחשה')}}
     const iconPaths={
       mindfulness:'M12 20C7 16 7 9 12 3c5 6 5 13 0 17Zm0 0C5 20 2 15 2 9c3 .4 5 1.6 6.5 3M12 20c7 0 10-5 10-11-3 .4-5 1.6-6.5 3',
@@ -1988,7 +1903,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=321');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(c=>styleCue(id,normalizeCue(c)))});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=322');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -2067,10 +1982,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
  instruction.className='cue-instruction';
  instruction.textContent=c.text;
  caption.replaceChildren(instruction);
- if(!isAshan){
-   showMuscleFocus(figure,c.focus);
-   return;
- }
+ if(!isAshan)return;
  caption.classList.add('ashan-caption');
  if(c.acronym&&!label){
  const el=document.createElement('strong');el.className='ashan-name';el.innerHTML='עש״ן<br>ד״ק';
