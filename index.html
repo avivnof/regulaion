@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 330 | מיינדפולנס: נשימה טבעית, תחושות הגוף והנחיות במרכז התמונה | 18.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=330 -->
+<!-- INDEX_VERSION: 331 | מיינדפולנס: כתב מוגדל וסימון נשימות עם תחילת ההנחיה | 18.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=331 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="330" />
+  <meta name="app-version" content="331" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -1749,21 +1749,22 @@
 .mind-frame{
   position:absolute;inset:0;isolation:isolate;overflow:hidden;border-radius:22px 22px 0 0;
   display:grid;grid-template-areas:"picture guide" "words words";direction:ltr;
-  grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr) clamp(160px,20cqw,250px);
+  grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr) clamp(168px,21cqw,284px);
   color:#183b45;background:var(--wash,#e3f4ef);transition:background-color 3s ease-in-out;
 }
 .mind-frame ol{
-  grid-area:guide;margin:0;padding:5%;list-style:none;display:flex;flex-direction:column;
-  justify-content:center;gap:clamp(4px,2cqh,20px);direction:rtl;
+  grid-area:guide;margin:0;padding:3%;list-style:none;display:flex;flex-direction:column;
+  justify-content:center;gap:clamp(3px,1.6cqh,18px);direction:rtl;
   background:linear-gradient(160deg,#fffffff2,#ffffffa6);
-  font-size:clamp(17px,min(2.3cqw,4.2cqh),28px);line-height:1.28;
+  font-size:clamp(20px,min(2.85cqw,5.4cqh),35px);line-height:1.2;
 }
 .mind-frame li{
-  display:flex;align-items:center;gap:.48em;padding:.36em .58em;white-space:nowrap;border-radius:.75em;
+  display:flex;align-items:center;gap:.32em;padding:.26em .4em;white-space:nowrap;border-radius:.65em;
   text-align:right;font-weight:600;color:#426366;transition:color .9s,background-color .9s;
 }
 .mind-frame li::before{content:"";border:1.5px solid currentColor;border-radius:100%;width:.39em;height:.39em;flex:none}
 .mind-frame li[aria-current]{background:#1d6264;color:#fff;font-weight:750}
+.mind-frame.before-breath li{transition:none}
 .mind-frame li[aria-current]::before{background:#ffebb9;border-color:#ffebb9}
 .mind-frame.closing ol li{background:transparent;color:#496260}
 .mind-frame.closing li[aria-current]::before{background:transparent;border-color:currentColor}
@@ -1771,7 +1772,7 @@
 .mind-caption{
   direction:rtl;grid-area:words;display:grid;place-items:center;background:#fffef9;
   padding:clamp(4px,1.2cqh,11px) clamp(9px,2.3cqw,30px);font-weight:800;
-  font-size:clamp(21px,min(7.3cqw,5.15cqh),39px);line-height:1.24;text-wrap:balance;
+  font-size:clamp(25px,min(8.85cqw,6.45cqh),48px);line-height:1.18;text-wrap:balance;
 }
 .mind-caption span{transition:opacity 1.4s}
 .mind-caption .quiet{opacity:0}
@@ -1781,16 +1782,20 @@
   direction:rtl;pointer-events:none;position:relative;z-index:1;
 }
 .mind-focus span{
-  transform:translateY(-50%);max-width:93%;box-sizing:border-box;padding:.18em .68em;
+  transform:translateY(-50%);max-width:94%;box-sizing:border-box;padding:.12em .55em;
   color:#123e44;background:rgba(255,254,249,.93);border:1px solid #ffffffc2;
   border-radius:.72em;box-shadow:0 3px 16px #143b4224;
-  font-weight:750;font-size:clamp(18px,min(6.7cqw,5.45cqh),34px);line-height:1.15;
+  font-weight:750;font-size:clamp(22px,min(8.2cqw,7.1cqh),42px);line-height:1.1;
   text-align:center;text-wrap:balance;opacity:0;transition:opacity 1.7s ease-in-out;
 }
 .mind-focus span[aria-hidden="false"]{opacity:1}
+@container (max-width:525px){
+  .mind-focus span{transition:opacity 1.7s ease-in-out,transform 3s ease-in-out}
+  .mind-focus.lower span{transform:translateY(-30%)}
+}
 .mind-focus.seek span{transition:none}
 @container (max-height:300px){
-  .mind-focus span{padding:.1em .55em;font-size:clamp(16px,4.6cqw,20px)}
+  .mind-focus span{padding:.08em .38em;font-size:clamp(19px,5.55cqw,24px)}
 }
 .mind-paint{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fffaf1 12%,#ffffff45 92%),var(--wash);isolation:isolate}
 .mind-paper{
@@ -1837,15 +1842,15 @@
 @keyframes mindGlint{0%,100%{opacity:0;transform:translateX(-12%) scaleX(.5)}50%{opacity:.84;transform:translateX(12%) scaleX(1.15)}}
 @container (max-aspect-ratio: 1/1) or (max-width:525px){
   .mind-frame{grid-template-areas:"guide" "picture" "words";grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
-  .mind-frame ol{display:grid;grid-template-columns:repeat(3,1fr);padding:6px;gap:3px;font-size:clamp(14px,4.65cqw,22px)}
-  .mind-frame li{justify-content:center;padding:.22em 0;gap:.26em}
+  .mind-frame ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 3px;gap:3px;font-size:clamp(16px,5.8cqw,28px)}
+  .mind-frame li{justify-content:center;padding:.16em 0;gap:.26em}
   .mind-frame li::before{display:none}
-  .mind-caption{min-height:calc(2.48em + 16px);padding-block:6px}
+  .mind-caption{min-height:calc(2.36em + 14px);padding:6px 2cqw}
 }
 @container (max-height:320px){
-  .mind-frame ol{gap:1px;padding:4px;font-size:clamp(15px,6.3cqh,19px)}
-  .mind-frame li{padding:.12em .45em}
-  .mind-caption{font-size:20px;padding-block:4px}
+  .mind-frame ol{gap:1px;padding:3px;font-size:clamp(18px,7.8cqh,23px)}
+  .mind-frame li{padding:.06em .2em}
+  .mind-caption{font-size:24px;padding-block:4px}
 }
 .visualizer[data-mode=paused] .mind-stage :is(img,i),.visualizer[data-mode=paused] .mind-paper::after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){
@@ -1859,10 +1864,10 @@
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=330" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=331" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 330 | 18.12.2026</div>
+        <div class="version-line">גרסה 331 | 18.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -1880,7 +1885,7 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=330" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=331" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-visual-area"><div class="viz-core"><div class="viz-center">
@@ -1911,7 +1916,7 @@
   </div>
   </div>
   <script>
-    const APP_VERSION='330';
+    const APP_VERSION='331';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -2248,7 +2253,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=330');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=331');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -2460,13 +2465,15 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
  return steps;
     }
     // Artwork, short prompts and chapter marks have independent time lines (seconds from narration start).
+    // "ועכשיו נשים לב לנשימות" starts after the opening posture check.
+    const mindBreathStart=28.05;
     const mindChapters=[
-      [0,'נשימות','#bee8e9'],[78,'גוף','#f6dfc8'],[244.8,'מחשבות','#d5e7fa'],
+      [mindBreathStart,'נשימות','#bee8e9'],[78,'גוף','#f6dfc8'],[244.8,'מחשבות','#d5e7fa'],
       [373.4,'רגשות','#e7dff1'],[501.2,'חוויה כללית','#f3e4db'],[598.2,'סביבה','#d9e9d6']
     ];
     const mindIllustrations=[
       [0, 'calm-lake-imagery', 'ישיבה נוחה בכורסה מול החלון'],
-      [28.6, 'seated-chair-looking-window', 'נשימה טבעית בעיניים עצומות, כפות הידיים נחות על הירכיים','natural'],
+      [mindBreathStart, 'seated-chair-looking-window', 'נשימה טבעית בעיניים עצומות, כפות הידיים נחות על הירכיים','natural'],
       [78, '+contact', 'כפות הידיים על הירכיים וכפות הרגליים על השטיח'],
       [108, 'natural-body-330.webp', 'ישיבה נינוחה בכתפיים רפויות, כפות הידיים על הירכיים והרגליים על הרצפה','natural'],
       [140, 'seated-calm-eyes-closed', 'ישיבה שקטה ליד החלון, ידיים במנוחה','natural'],
@@ -2498,7 +2505,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       [5.4,'נשב בנוחות בכיסא'],
       [9.6,'אפשר לעצום עיניים או לרכך את המבט'],
       [18,'נשים לב אם נוח לנו בכיסא'],
-      [28.6,'נפנה את הקשב לנשימות'],
+      [mindBreathStart,'נפנה את הקשב לנשימות'],
       [34.6,'הנשימה היא עוגן לכאן ולעכשיו'],
       [42.1,'נקשיב לנשימות'],
       [57.9,'נשים לב לנשימה בלי לשפוט',69],
@@ -2601,7 +2608,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       });
       cueStage.replaceChildren(el);
       cueStage.classList.add('active','mind-stage');
-      return {el,steps,screen:el.children[1],focus:el.querySelector('.mind-focus span'),caption:el.lastChild.firstChild,chapter:-1,index:-1,prompt:-1,time:-1};
+      return {el,steps,screen:el.children[1],focus:el.querySelector('.mind-focus span'),caption:el.lastChild.firstChild,chapter:null,index:-1,prompt:-1,time:-1};
     }
     function loadMindScene(view,index,jump){
       const [,key,alt,fx='light']=mindIllustrations[index];
@@ -2636,6 +2643,8 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
           screen.replaceChildren(old);
         }
         screen.append(scene);
+        // Clear the chin in the breathing portrait and the fingertips in the close-up.
+        view.focus.parentElement.classList.toggle('lower',key==='seated-chair-looking-window'||key==='+contact');
         if(!jump&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
           const dissolve=scene.animate([{opacity:0},{opacity:1}],{duration:old?3000:1600,easing:'ease-in-out'});
           dissolve.onfinish=()=>old?.remove();
@@ -2657,17 +2666,18 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
     }
     function showMind(t){
       const view=mindView||(mindView=mountMind());
-      const scene=mindIndex(mindIllustrations,t),chapter=mindIndex(mindChapters,t),prompt=mindIndex(mindPrompts,t);
+      const scene=mindIndex(mindIllustrations,t),chapter=t<mindBreathStart?-1:mindIndex(mindChapters,t),prompt=mindIndex(mindPrompts,t);
       const jump=view.time>=0&&(Math.abs(t-view.time)>2 || t<view.time-.4);
       view.time=t;
       if(view.chapter!==chapter){
         view.chapter=chapter;
+        view.el.classList.toggle('before-breath',chapter<0);
         view.steps.forEach((li,i)=>{
           if(i===chapter)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
         });
       }
       if(view.index!==scene){
-        view.el.style.setProperty('--wash',t>=715?'#f9e5bf':mindChapters[chapter][2]);
+        view.el.style.setProperty('--wash',t>=715?'#f9e5bf':mindChapters[Math.max(0,chapter)][2]);
         loadMindScene(view,scene,jump);
       }
       const row=mindPrompts[prompt];
@@ -2676,7 +2686,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       }
       view.caption.classList.toggle('quiet',t>=row[2]);
       // The central cue stays in place while the illustrations and lower prompts change.
-      const focus=t>=28.6&&t<69?'התבוננו בנשימה מבלי לשנותה':
+      const focus=t>=mindBreathStart&&t<69?'התבוננו בנשימה מבלי לשנותה':
         t>=78&&t<140.5?'התבוננו על התחושות הגופניות':'';
       view.focus.parentElement.classList.toggle('seek',jump);
       if(view.focusText!==focus){
