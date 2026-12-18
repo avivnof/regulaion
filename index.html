@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 323 | דילוג על הספירה ומיקום שלבי עש״ן ד״ק | 18.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=323 -->
+<!-- INDEX_VERSION: 324 | יישור שלבי עש״ן ד״ק לימין והדגשת האותיות הראשונות | 18.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=324 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="323" />
+  <meta name="app-version" content="324" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -1578,8 +1578,13 @@
   font-size:min(clamp(22px,6vw,34px),8.1cqw)
 }
 .ashan-figure .step-group{align-items:center}
-.ashan-figure .smoke-steps span{display:block;padding:.09em .22em}
+.ashan-figure .smoke-steps span{display:block;padding:.09em .22em;font-weight:500}
+.ashan-figure .smoke-steps strong{
+  color:#00736a;font-size:1.4em;line-height:.9;font-weight:900;
+  -webkit-text-stroke:.02em currentColor
+}
 .ashan-figure .smoke-steps .selected{background:#166865;color:white}
+.ashan-figure .smoke-steps .selected strong{color:#ffeaac}
 .ashan-figure .cue-image-wrap{direction:rtl}
 @container (max-height:470px){
   .ashan-figure .smoke-steps{padding:4px 6px}
@@ -1606,7 +1611,7 @@
     padding:clamp(6px,2.1cqh,18px) 5%;background:#f6fffdd9
   }
   .ashan-figure .step-group{display:contents}
-  .ashan-figure .smoke-steps span{width:100%;text-align:center;padding:.18em 0;line-height:1.18}
+  .ashan-figure .smoke-steps span{width:100%;text-align:right;padding:.18em .32em;line-height:1.18}
 }
 
 </style></head>
@@ -1614,10 +1619,10 @@
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=323" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=324" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 323 | 18.12.2026</div>
+        <div class="version-line">גרסה 324 | 18.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -1635,14 +1640,14 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=323" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=324" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-side"><div class="remote-box"><div class="remote-label">שלט נגן</div><div class="viz-info"><div class="viz-title" id="vizCenter">לא מתנגן כעת</div><div class="viz-timer" id="vizTimer">00:00 / 00:00</div></div><a id="directRecording" hidden target="_blank" rel="noopener">פתיחת ההקלטה בנגן של המכשיר</a><div class="viz-controls"><button class="viz-btn hidden" id="vizPlay" type="button" aria-label="המשך">▶</button><button class="viz-btn" id="vizPause" type="button" aria-label="השהה">❚❚</button><button class="viz-btn" id="vizStop" type="button" aria-label="עצור">■</button></div><div class="remote-progress"><input class="progress-range" id="progressRange" type="range" min="0" max="1000" value="0" step="1" aria-label="פס התקדמות" /><div class="remote-progress-times"><span class="progress-time" id="progressCurrent">00:00</span><span class="progress-time" id="progressDuration">00:00</span></div></div><div class="viz-pause-message" id="vizPauseMessage"></div></div></div><div class="viz-visual-area"><div class="viz-core"><button class="viz-close" id="vizClose" type="button" aria-label="סגור ועצור">×</button><div class="viz-ring r1"></div><div class="viz-ring r2"></div><div class="viz-ring r3"></div><div class="viz-ring r4"></div><div class="viz-center"><div class="cue-stage" id="cueStage" aria-live="polite"></div><div class="breath-coach" id="breathCoach"><div class="breath-phase" id="breathPhase">שאיפה דרך האף</div><div class="breath-instruction" id="breathInstruction">הבטן עולה קלות</div><div class="breath-circle" id="breathCircle"><div class="breath-count" id="breathCount">3</div></div></div></div><div class="countdown-overlay" id="countdownOverlay" aria-live="polite"><div class="countdown-card"><img class="countdown-image" src="assets/breathing-scene.jpg" alt="איור נשימה והרפיה" /><div class="countdown-text">מיד מתחילים</div><div class="countdown-number" id="countdownNumber">3</div><div class="countdown-wait-icon" id="countdownWaitIcon" aria-hidden="true">✦</div></div>
 <button id="startNow" class="start-now" type="button" disabled aria-label="התחל את ההרפיה עכשיו, ללא המתנה לספירה"><svg width="17" height="18" viewBox="0 0 17 18" fill="currentColor" aria-hidden="true"><path d="M2 2.5Q2 .5 4 1.5L15 8Q17 9 15 10L4 16.5Q2 17.5 2 15.5Z"/></svg>התחל</button></div><div class="end-overlay" id="endOverlay" aria-live="polite"><div class="end-card"><div class="end-title">תודה שתרגלתם</div><button class="end-button" id="endBackButton" type="button">חזרה לעמוד התרגול הראשי</button></div></div></div></div></div></div>
   </div>
   <script>
-    const APP_VERSION='323';
+    const APP_VERSION='324';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -1978,7 +1983,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=323');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=324');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -2071,7 +2076,9 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
    group.className='step-group';
    names.slice(start,start+3).forEach((name,i)=>{
      const el=document.createElement('span');
-     el.textContent=name;
+     const initial=document.createElement('strong');
+     initial.textContent=name[0];
+     el.append(initial,name.slice(1));
      if(c.step===start+i+1){el.className='selected';el.setAttribute('aria-current','step');}
      group.append(el);
    });
