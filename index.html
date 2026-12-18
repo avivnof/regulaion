@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 326 | עש״ן ד״ק: מעברי דיזולב רכים וספירלות טורקיז וירוק | 18.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=326 -->
+<!-- INDEX_VERSION: 327 | עש״ן ד״ק: סיבוב עדין ורציף וכיתוב מרכזי על רקע שנהב אטום | 18.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=327 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="326" />
+  <meta name="app-version" content="327" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -1683,35 +1683,39 @@
 .ashan-full img.ashan-art{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain!important;box-shadow:none}
 .ashan-name,.ashan-thought{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;
-  direction:rtl;text-align:center;text-wrap:balance;color:#133f44;background:#fffff2ee;
-  border:1px solid #fffdf4;border-radius:24px;box-shadow:0 7px 28px #13494425;
+  direction:rtl;text-align:center;text-wrap:balance;color:#183048;background:#fffaf0;
+  border:1px solid #fffef9;border-radius:24px;
+  box-shadow:0 0 0 1px #2847401a,0 6px 22px #23453d1f,0 0 36px 9px #fffaf066;
   font-weight:800;line-height:1.25;animation:ashanEnter 1.2s ease both;
 }
 .ashan-name{font-size:clamp(23px,min(9cqw,10cqh),60px);white-space:nowrap;padding:.24em .6em}
 .ashan-thought{font-size:clamp(19px,min(6.25cqw,5.4cqh),36px);width:max-content;max-width:85%;padding:.62em 1em;line-height:1.42}
 .spiral-art{
   position:absolute;inset:0;overflow:hidden;container-type:size;
-  background:radial-gradient(ellipse at 50% 47%,#fffbe0,#d6f3df 39%,#a5e1d6 72%,#77c5c1 110%);
+  background:radial-gradient(ellipse at center,#fffaf0,#e2f3e8 43%,#c3e8de 76%,#95d6ce 110%);
+}
+/* Keep the light behind the words stationary as the ribbons rotate. */
+.spiral-art::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse closest-side at center,#fffaf0c7 0%,#fffaf078 44%,#f6faf329 82%,#f6faf30d 100%);
 }
 .spiral-pair{
   display:grid;position:absolute;top:50%;left:50%;width:max(126cqw,125cqh);aspect-ratio:1;
-  transform:translate(-50%,-50%);animation:ashanBreathe 17s ease-in-out infinite alternate;
+  transform:translate(-50%,-50%);transform-origin:center;opacity:.82;
+  animation:ashanTurn 96s linear infinite;
 }
-.spiral-pair canvas{grid-area:1/1;width:100%;height:100%;min-width:0;min-height:0;filter:drop-shadow(0 12px 13px #0f645850);animation:ashanTurn 64s linear infinite}
-.spiral-pair canvas+canvas{animation-name:ashanWeave;animation-duration:64s}
+.spiral-pair canvas{
+  grid-area:1/1;width:100%;height:100%;min-width:0;min-height:0;
+  filter:drop-shadow(0 10px 12px #0f645835);
+}
 @keyframes ashanEnter{from{opacity:0}to{opacity:1}}
-@keyframes ashanTurn{to{transform:rotate(360deg)}}
-@keyframes ashanWeave{
-  0%{transform:rotate(0deg)}25%{transform:rotate(102deg)}
-  50%{transform:rotate(180deg)}75%{transform:rotate(258deg)}100%{transform:rotate(360deg)}
+@keyframes ashanTurn{
+  from{transform:translate(-50%,-50%) rotate(0turn)}
+  to{transform:translate(-50%,-50%) rotate(1turn)}
 }
-@keyframes ashanBreathe{
-  from{transform:translate(-51%,-49%) scale(.98,.94)}
-  to{transform:translate(-49%,-51%) scale(1.04,1.06)}
-}
-.visualizer[data-mode=paused] .spiral-pair,.visualizer[data-mode=paused] .spiral-pair canvas{animation-play-state:paused}
+.visualizer[data-mode=paused] .spiral-pair{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){
-  .spiral-pair,.spiral-pair canvas,.ashan-name,.ashan-thought{animation:none}
+  .spiral-pair,.ashan-name,.ashan-thought{animation:none}
   .ashan-layer .ashan-art{transition:none;opacity:1!important}
 }
 </style></head>
@@ -1719,10 +1723,10 @@
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=326" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=327" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 326 | 18.12.2026</div>
+        <div class="version-line">גרסה 327 | 18.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -1740,7 +1744,7 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=326" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=327" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-visual-area"><div class="viz-core"><div class="viz-center">
@@ -1771,7 +1775,7 @@
   </div>
   </div>
   <script>
-    const APP_VERSION='326';
+    const APP_VERSION='327';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -2107,7 +2111,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=326');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=327');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
