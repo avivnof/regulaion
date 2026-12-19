@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 339 | נשימה סרעפתית עם עצירות: איורי נשימה בקצב אישי | 19.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=339 -->
+<!-- INDEX_VERSION: 340 | כפתור התחלה | 19.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=340 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="339" />
+  <meta name="app-version" content="340" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -1988,10 +1988,10 @@
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=339" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=340" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 339 | 19.12.2026</div>
+        <div class="version-line">גרסה 340 | 19.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -2009,7 +2009,7 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=339" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=340" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-visual-area"><div class="viz-core"><div class="viz-center">
@@ -2036,11 +2036,11 @@
   </div>
   <span id="vizTimer" hidden></span>
   <div class="countdown-overlay" id="countdownOverlay" aria-live="polite"><div class="countdown-card"><img class="countdown-image" src="assets/breathing-scene.jpg" alt="איור נשימה והרפיה" /><div class="countdown-text">מיד מתחילים.ות</div><div class="countdown-number" id="countdownNumber">3</div><div class="countdown-wait-icon" id="countdownWaitIcon" aria-hidden="true">✦</div></div>
-<button id="startNow" class="start-now" type="button" disabled aria-label="התחל.י את ההרפיה עכשיו, ללא המתנה לספירה"><svg width="17" height="18" viewBox="0 0 17 18" fill="currentColor" aria-hidden="true"><path d="M2 2.5Q2 .5 4 1.5L15 8Q17 9 15 10L4 16.5Q2 17.5 2 15.5Z"/></svg>התחל.י</button></div><div class="end-overlay" id="endOverlay" aria-live="polite"><div class="end-card"><div class="end-title">תודה שתרגלתם.ן</div><button class="end-button" id="endBackButton" type="button">חזרה לעמוד התרגול הראשי</button></div></div></div></div></div></div>
+<button id="startNow" class="start-now" type="button" disabled aria-label="התחלה מיידית של ההרפיה, ללא המתנה לספירה"><svg width="17" height="18" viewBox="0 0 17 18" fill="currentColor" aria-hidden="true"><path d="M2 2.5Q2 .5 4 1.5L15 8Q17 9 15 10L4 16.5Q2 17.5 2 15.5Z"/></svg>התחלה</button></div><div class="end-overlay" id="endOverlay" aria-live="polite"><div class="end-card"><div class="end-title">תודה שתרגלתם.ן</div><button class="end-button" id="endBackButton" type="button">חזרה לעמוד התרגול הראשי</button></div></div></div></div></div></div>
   </div>
   </div>
   <script>
-    const APP_VERSION='339';
+    const APP_VERSION='340';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -2377,7 +2377,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=339');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=340');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -3410,7 +3410,7 @@ function clearCountdown(){finishIntro=null;startNow.disabled=true;countdownActiv
         showVisualizer(currentTitle);
       }).catch(()=>{
         waitingForManualStart=true;
-        if(btn)btn.textContent='▶︎ התחל.י';
+        if(btn)btn.textContent='▶︎ התחלה';
         if(st)st.textContent='לחצו להתחלה';
         showManualStartVisualizer(currentTitle);
       });
@@ -3664,7 +3664,7 @@ function bindCardClickEvents(){
           audio.id = audioId;
           audio.preload = 'auto';
           audio.playsInline = true;
-          audio.src = isHold(track.id) ? track.audio+'?v=339' : track.audio;
+          audio.src = isHold(track.id) ? track.audio+'?v=340' : track.audio;
           audio.dataset.available = 'true';
           audio.dataset.configStatus = 'ready';
           audio.dataset.trackId = track.id;
