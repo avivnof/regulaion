@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 336 | נשימה סרעפתית עם עצירות: מוזיקת רקע חדשה | 19.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=336 -->
+<!-- INDEX_VERSION: 337 | נשימה סרעפתית עם עצירות: תרגול עשר נשימות | 19.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=337 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="336" />
+  <meta name="app-version" content="337" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -1921,6 +1921,7 @@
 .hold-photo g{opacity:0;transition:opacity .48s ease}
 [data-phase="1"] .flow-in,[data-phase="2"] .flow-out,[data-phase="3"] .flow-pause{opacity:1}
 .hold-frame .mind-focus span{transform:none;text-align:center;text-wrap:balance;line-height:1.24;padding:.42em .58em;transition:opacity .65s;max-width:89%;font-size:clamp(24px,min(9cqw,10cqh),54px)}
+.hold-frame .mind-focus span.self-paced{white-space:pre-line;max-width:96%;font-size:clamp(17px,min(7cqw,15cqh),47px);line-height:1.55;padding:.5em}
 .hold-frame .mind-focus span:empty{opacity:0}
 .hold-frame ol{
   font-size:clamp(25px,min(3.75cqw,8.1cqh),48px);
@@ -1970,10 +1971,10 @@
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=336" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=337" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 336 | 19.12.2026</div>
+        <div class="version-line">גרסה 337 | 19.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -1991,7 +1992,7 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=336" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=337" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-visual-area"><div class="viz-core"><div class="viz-center">
@@ -2022,7 +2023,7 @@
   </div>
   </div>
   <script>
-    const APP_VERSION='336';
+    const APP_VERSION='337';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -2359,7 +2360,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=336');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=337');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -3030,15 +3031,58 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
     }
 
     const holdId='diaphragmatic-breathing-holds-intro';
+        const practiceId='diaphragmatic-breathing-holds-practice';
+    const isHold=id=>id===holdId||id===practiceId;
+    const practiceScenes=[[0,'welcome'],[5,'spiral'],[31.5,'sit'],[55,'demo'],[98,'spiral'],[197,'sit'],[216,'end']];
+    const practiceWords=[
+      [0,'נשימה סרעפתית עם עצירות'],
+      [5,'נתרגל יחד עשר נשימות',0,'עשר נשימות עם עצירות'],
+      [11.5,'שלוש נשימות ראשונות בהנחיה'],
+      [14.4,'ועוד שבע בקצב שלכם'],
+      [19.6,'קצב ההנחיה לא תמיד יתאים לכם',0,'לכל אחד ואחת קצב משלהם'],
+      [24.6,'גם בשלוש הנשימות הראשונות'],
+      [27.2,'נקשיב לגוף וננשום בקצב שנוח לנו'],
+      [31.5,'בואו נתחיל'],[33.6,'נשב בנוחות'],
+      [36.4,'כפות הרגליים על הרצפה'],[38.2,'הידיים על הירכיים'],
+      [40,'נרפה את הגוף'],[41.6,'נרפה את שרירי הפנים'],
+      [43.9,'נבחין אם נשאר מתח בגוף'],
+      [48,'אפשר לעצום עיניים'],[50.3,'או להשאיר אותן פקוחות במבט רך'],
+      [55,'נתחיל בנשימות'],[57,'נשימה ראשונה'],
+      [59.1,'נשאף לאט דרך האף • הבטן עולה',1],
+      [63.6,'ננשוף לאט דרך האף • הבטן יורדת',2],
+      [68.4,'נעצור בעדינות',3],[71.9,'ונמשיך'],
+      [73.5,'נשימה שנייה'],[74.5,'נשאף דרך האף • הבטן עולה',1],
+      [78,'ננשוף דרך האף • הבטן יורדת',2],
+      [81.8,'עצירה עדינה',3],[84.1,'נמשיך'],
+      [85.5,'נשימה שלישית'],[87,'נשאף דרך האף • הבטן עולה',1],
+      [90.5,'ננשוף דרך האף • הבטן יורדת',2],[93.5,'נעצור בעדינות',3],
+      [98,'נמשיך לשבע נשימות נוספות',0,'שבע נשימות בקצב שלכם'],
+      [102,'נזכור את שלושת השלבים'],
+      [103.8,'נשאף וננשוף רק דרך האף'],
+      [107,'הבטן עולה ויורדת'],[109.2,'לאחר הנשיפה נעצור בעדינות'],
+      [113.7,'בתום שבע הנשימות נחזור להנחיה'],
+      [117.6,'בואו נתחיל'],
+      [118.66,'שבע נשימות בקצב שלכם',0,'שאיפה ונשיפה דרך האף\nהבטן עולה ויורדת\nעצירה עדינה אחרי הנשיפה'],
+      [188.66,'אנחנו מתקרבים לסיום'],
+      [190.5,'אפשר להשלים את הנשימות בקצב שלכם'],
+      [197,'כעת נסיים'],[198.7,'נחזור לנשימה הטבעית'],
+      [201.3,'נאפשר לגוף לנשום כרגיל'],
+      [204.6,'בלי לכוון את הנשימה ובלי לעצור אותה'],
+      [208.2,'נפנה את תשומת הלב לתחושות בגוף'],
+      [211.3,'נשים לב איך אנחנו מרגישים'],
+      [216,'נחזור לחדר'],[217.7,'נפקח את העיניים'],
+      [219.5,'נניע בעדינות את כפות הידיים והרגליים'],
+      [223.7,'נחזור בנחת להמשך היום'],[226.9,'תודה שתרגלתם']
+    ];
     const holdArt={
       welcome:['02_woman_waving_books_hebrew.jpg','ברכת שלום בכורסה הכחולה'],
       sit:['04-woman-in-sunlit-armchair.jpg','ישיבה נינוחה בכורסה'],
       demo:['hold333.webp','יד על הבטן, הפה סגור ורפוי'],
       end:['01_woman_natural_light_books_hebrew.jpg','חזרה לנשימה טבעית']
     };
-    const holdScenes=[[0,'welcome'],[7,'spiral'],[36.8,'demo'],[93.1,'spiral'],[113.6,'demo'],[123.4,'spiral'],[136.6,'sit'],[147,'demo'],[199.95,'spiral'],[210.9,'end']];
+    const introScenes=[[0,'welcome'],[7,'spiral'],[36.8,'demo'],[93.1,'spiral'],[113.6,'demo'],[123.4,'spiral'],[136.6,'sit'],[147,'demo'],[199.95,'spiral'],[210.9,'end']];
     // [seconds from narration start, caption, phase, spiral title]
-    const holdWords=[
+    const introWords=[
       [0,'נשימה סרעפתית עם עצירות'],
       [7,'נוסיף עצירה קלה לאחר הנשיפה',0,'נשימה סרעפתית'],
       [15.6,'נכיר את השיטה יחד',0,'ארבעה עקרונות'],
@@ -3103,7 +3147,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       </g>
       <g class="flow-pause"><circle cx="724" cy="257" r="74" fill="#fffdf4" stroke-width="6"/><path d="M704 230v54m40 -54v54"/></g>
     </svg>`;
-    function holdScene(v,index,jump){
+    function holdScene(v,index,jump,holdScenes){
       v.index=index;
       const key=holdScenes[index][1],layer=document.createElement('div');
       layer.className='hold-layer';layer.dataset.scene=key;
@@ -3131,7 +3175,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       img.onerror=()=>{layer.append(createSpiralArt());reveal()};
       img.src='assets/cue-images/'+holdArt[key][0];
     }
-    function showHold(t){
+    function showHold(t,holdScenes=currentTrackId===practiceId?practiceScenes:introScenes,holdWords=currentTrackId===practiceId?practiceWords:introWords){
       if(!holdView){
         const v=holdView=mountMind([[0,'שאיפה'],[0,'נשיפה'],[0,'עצירה']]);
         v.el.classList.add('pmr-frame','hold-frame');
@@ -3153,17 +3197,18 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
             if(holdWords[j][3]){title=holdWords[j][3];break}
           }
         }
+        v.focus.classList.toggle('self-paced',title.includes('\n'));
         if(title)v.focus.textContent=title;
         v.focus.setAttribute('aria-hidden',String(!title));
       }
-      if(v.index!==idx)holdScene(v,idx,jump);
+      if(v.index!==idx)holdScene(v,idx,jump,holdScenes);
       else if(jump)v.animation?.finish();
       const a=v.animation;
       if(a&&currentAudio?.paused&&a.playState==='running')a.pause();
       else if(a&&!currentAudio?.paused&&a.playState==='paused')a.play();
     }
     function updateCueDisplay(){if(!cueStage||!currentAudio||!currentTrackId||countdownActive)return;
- if(currentTrackId===holdId){showHold(currentAudio.currentTime||0);return}
+ if(isHold(currentTrackId)){showHold(currentAudio.currentTime||0);return}
  if(currentTrackId===pmrId){showPMR(currentAudio.currentTime||0);return}
  if(currentTrackId==='mindfulness'){showMind(currentAudio.currentTime||0);return}
  const c=getActiveCue(currentTrackId,currentAudio.currentTime||0),k=cueKey(c);
@@ -3295,7 +3340,7 @@ function clearCountdown(){finishIntro=null;startNow.disabled=true;countdownActiv
       progressRange.style.setProperty('--pos',Number(progressRange.value)/10+'%');
       progressRange.setAttribute('aria-valuetext',progressCurrent.textContent+' מתוך '+progressDuration.textContent);
     }
-    function updateProgressDisplay(){if(!currentAudio)return;const e=currentAudio.currentTime||0,d=currentAudio.duration||0;progressCurrent.textContent=formatTime(e);progressDuration.textContent=formatTime(d);if(!isSeeking&&Number.isFinite(d)&&d>0)progressRange.value=String(Math.round(e/d*1000));if(!Number.isFinite(d)||d<=0)progressRange.value='0';paintProgress()}function resetProgressDisplay(){progressRange.value='0';progressCurrent.textContent='00:00';progressDuration.textContent='00:00';paintProgress()}function updateTimerDisplay(){if(!vizTimer||!currentAudio||countdownActive)return;vizTimer.textContent=`${formatTime(currentAudio.currentTime||0)} / ${formatTime(currentAudio.duration||0)}`;applyTrackVolumePolicy();updateProgressDisplay();updateCueDisplay()}function startCueChecking(){stopCueChecking();updateCueDisplay();cueCheckInterval=setInterval(updateCueDisplay,currentTrackId.startsWith('thin-smoke-')?65:currentTrackId===holdId?70:currentTrackId===pmrId?90:currentTrackId==='mindfulness'?120:450)}function stopCueChecking(){clearInterval(cueCheckInterval);cueCheckInterval=null}function startTimerDisplay(){stopTimerDisplay(false);updateTimerDisplay();timerInterval=setInterval(updateTimerDisplay,1000);startCueChecking()}function stopTimerDisplay(clear=true){clearInterval(timerInterval);timerInterval=null;stopCueChecking();if(clear){vizTimer.textContent='00:00 / 00:00';resetProgressDisplay()}}
+    function updateProgressDisplay(){if(!currentAudio)return;const e=currentAudio.currentTime||0,d=currentAudio.duration||0;progressCurrent.textContent=formatTime(e);progressDuration.textContent=formatTime(d);if(!isSeeking&&Number.isFinite(d)&&d>0)progressRange.value=String(Math.round(e/d*1000));if(!Number.isFinite(d)||d<=0)progressRange.value='0';paintProgress()}function resetProgressDisplay(){progressRange.value='0';progressCurrent.textContent='00:00';progressDuration.textContent='00:00';paintProgress()}function updateTimerDisplay(){if(!vizTimer||!currentAudio||countdownActive)return;vizTimer.textContent=`${formatTime(currentAudio.currentTime||0)} / ${formatTime(currentAudio.duration||0)}`;applyTrackVolumePolicy();updateProgressDisplay();updateCueDisplay()}function startCueChecking(){stopCueChecking();updateCueDisplay();cueCheckInterval=setInterval(updateCueDisplay,currentTrackId.startsWith('thin-smoke-')?65:isHold(currentTrackId)?70:currentTrackId===pmrId?90:currentTrackId==='mindfulness'?120:450)}function stopCueChecking(){clearInterval(cueCheckInterval);cueCheckInterval=null}function startTimerDisplay(){stopTimerDisplay(false);updateTimerDisplay();timerInterval=setInterval(updateTimerDisplay,1000);startCueChecking()}function stopTimerDisplay(clear=true){clearInterval(timerInterval);timerInterval=null;stopCueChecking();if(clear){vizTimer.textContent='00:00 / 00:00';resetProgressDisplay()}}
     function setIdle(a){const btn=document.querySelector(`[data-audio="${a.id}"]`),st=document.getElementById(`status-${a.id}`),available=a.dataset.available==='true';if(btn){btn.textContent=available?'▶︎ נגן':'בהכנה';btn.disabled=!available;btn.classList.toggle('disabled',!available)}if(st)st.textContent=available?'מוכן':'בהכנה'}function getButtonForAudio(a){return document.querySelector(`[data-audio="${a.id}"]`)}function getStatusForAudio(a){return document.getElementById(`status-${a.id}`)}function markAudioReady(a){if(a.dataset.configStatus==='ready')a.dataset.available='true';setIdle(a)}function markAudioPreparing(a){a.dataset.available='false';const btn=getButtonForAudio(a),st=getStatusForAudio(a);if(btn){btn.disabled=true;btn.classList.add('disabled')}if(st)st.textContent='בהכנה'}
     function resetBreathCircleAnimation(m){breathCircle.classList.remove('inhale','exhale');void breathCircle.offsetWidth;breathCircle.classList.add(m)}function renderBreathCoach(){if(breathPhaseMode==='inhale'){breathPhase.textContent='שאיפה דרך האף';breathInstruction.textContent='הבטן עולה קלות'}else{breathPhase.textContent='נשיפה דרך הפה';breathInstruction.textContent='הבטן יורדת'}breathCount.textContent=String(breathSecondsLeft);resetBreathCircleAnimation(breathPhaseMode)}function stopBreathCoach(){clearInterval(breathTimer);breathTimer=null;breathCoach.classList.remove('active');breathCircle.classList.remove('inhale','exhale')}function startBreathCoach(){stopBreathCoach();breathCoach.classList.add('active');breathPhaseMode='inhale';breathSecondsLeft=3;renderBreathCoach();breathTimer=setInterval(()=>{breathSecondsLeft-=1;if(breathSecondsLeft<=0){if(breathPhaseMode==='inhale'){breathPhaseMode='exhale';breathSecondsLeft=4}else{breathPhaseMode='inhale';breathSecondsLeft=3}renderBreathCoach()}else breathCount.textContent=String(breathSecondsLeft)},1000)}function updateBreathCoachForTitle(title){stopBreathCoach()}
     let playerIdleTimer;
@@ -3394,7 +3439,7 @@ function clearCountdown(){finishIntro=null;startNow.disabled=true;countdownActiv
       setVisualizerControls('manual-start');
       if(audio.dataset.originalRecording){directRecording.href=audio.dataset.originalRecording;directRecording.hidden=false;}
     }
-    const knownRecordings={[holdId]:[217.66,4354656],'thin-smoke-intro':[263.46,5270587],'thin-smoke-practice':[161.10,3223554],
+    const knownRecordings={[practiceId]:[230.38,4609088],[holdId]:[217.66,4354656],'thin-smoke-intro':[263.46,5270587],'thin-smoke-practice':[161.10,3223554],
       'progressive-muscle-relaxation':[710.2,12716424],mindfulness:[793.8,12514358],
       'diaphragmatic-breathing-intro':[326.5,6686548],'diaphragmatic-breathing-practice':[242.4,4215197],
       'diaphragmatic-breathing':[326.5,6686548]
@@ -3572,7 +3617,7 @@ function bindCardClickEvents(){
   
       function playBreathingTrack(track){
         if(track.available === false)return;
-        if(track.id!==holdId&&!(cuesByTrack[track.id]||[]).length)refreshCuesForTrack(track.id).then(()=>{if(currentTrackId===track.id)updateCueDisplay()});
+        if(!isHold(track.id)&&!(cuesByTrack[track.id]||[]).length)refreshCuesForTrack(track.id).then(()=>{if(currentTrackId===track.id)updateCueDisplay()});
         activeCueKey='';
         const displayTitle = `${track.groupTitle || 'הרפיית נשימה סרעפתית'} — ${track.title}`;
         const audioId = `audio-${track.id}`;
@@ -3583,7 +3628,7 @@ function bindCardClickEvents(){
           audio.id = audioId;
           audio.preload = 'auto';
           audio.playsInline = true;
-          audio.src = track.id===holdId ? track.audio+'?v=336' : track.audio;
+          audio.src = isHold(track.id) ? track.audio+'?v=337' : track.audio;
           audio.dataset.available = 'true';
           audio.dataset.configStatus = 'ready';
           audio.dataset.trackId = track.id;
@@ -3656,7 +3701,7 @@ function bindCardClickEvents(){
     function setupSplitCards(){
       const groups=[
         ['diaphragmatic-breathing','הרפיית נשימה סרעפתית',true],
-        ['diaphragmatic-breathing-holds','נשימה סרעפתית עם עצירות',true,false],
+        ['diaphragmatic-breathing-holds','נשימה סרעפתית עם עצירות',true,true],
         ['thin-smoke','הרפיית עש״ן ד״ק',true]
       ];
       for(const [group,groupTitle,introReady,practiceReady=introReady] of groups){
