@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 332 | הרפיית שרירים פרוגרסיבית: הנחיות גדולות, מחוון שלבים ומעברים רכים לפי הקריינות | 18.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=332 -->
+<!-- INDEX_VERSION: 333 | נשימה סרעפתית עם עצירות: הקנייה | 19.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=333 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="332" />
+  <meta name="app-version" content="333" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -1911,15 +1911,31 @@
  .pmr-frame,.pmr-frame .mind-caption{transition:none}
 }
 
+
+#tracksGrid .breathing-half.pending{cursor:default;filter:grayscale(1)}
+#tracksGrid .pending .split-play-button:disabled{background:#e4e8e9!important;color:#606b6e!important;box-shadow:none;cursor:default}
+.hold-frame .hold-layer{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse,#fff9ec,#d9f1eb 75%,#c8ece8)}
+.hold-frame .hold-photo{position:relative;height:min(100cqh,calc(100cqw / var(--ratio)));aspect-ratio:var(--ratio);max-width:100%;overflow:hidden}
+.hold-frame .hold-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important;box-shadow:none!important}
+.hold-photo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hold-photo g{opacity:0;transition:opacity .48s ease}
+[data-phase="1"] .flow-in,[data-phase="2"] .flow-out,[data-phase="3"] .flow-pause{opacity:1}
+.hold-frame .mind-focus span{transform:none;text-align:center;text-wrap:balance;line-height:1.24;padding:.42em .58em;transition:opacity .65s;max-width:89%;font-size:clamp(24px,min(9cqw,10cqh),54px)}
+.hold-frame .mind-focus span:empty{opacity:0}
+.hold-frame li{transition:color .35s,background-color .35s}
+.hold-frame .mind-caption{font-size:clamp(24px,min(8.4cqw,6.65cqh),48px)}
+@container (max-height:320px){.hold-frame .mind-caption{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.hold-frame :is(g,li,canvas,span){animation:none!important;transition:none!important}}
+
 </style></head>
 <body>
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=332" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=333" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 332 | 18.12.2026</div>
+        <div class="version-line">גרסה 333 | 19.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -1937,7 +1953,7 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=332" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=333" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-visual-area"><div class="viz-core"><div class="viz-center">
@@ -1968,7 +1984,7 @@
   </div>
   </div>
   <script>
-    const APP_VERSION='332';
+    const APP_VERSION='333';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -2305,7 +2321,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=332');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=333');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -2975,7 +2991,141 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       }
     }
 
+    const holdId='diaphragmatic-breathing-holds-intro';
+    const holdArt={
+      welcome:['02_woman_waving_books_hebrew.jpg','ברכת שלום בכורסה הכחולה'],
+      sit:['04-woman-in-sunlit-armchair.jpg','ישיבה נינוחה בכורסה'],
+      demo:['hold333.webp','יד על הבטן, הפה סגור ורפוי'],
+      end:['01_woman_natural_light_books_hebrew.jpg','חזרה לנשימה טבעית']
+    };
+    const holdScenes=[[0,'welcome'],[7,'spiral'],[36.8,'demo'],[93.1,'spiral'],[113.6,'demo'],[123.4,'spiral'],[136.6,'sit'],[147,'demo'],[199.95,'spiral'],[210.9,'end']];
+    // [seconds from narration start, caption, phase, spiral title]
+    const holdWords=[
+      [0,'נשימה סרעפתית עם עצירות'],
+      [7,'נוסיף עצירה קלה לאחר הנשיפה',0,'נשימה סרעפתית'],
+      [15.6,'נכיר את השיטה יחד',0,'ארבעה עקרונות'],
+      [19.4,'נשימה איטית ורגועה',0,'עיקרון ראשון'],
+      [22.8,'נכניס ונוציא אוויר באיטיות',0,'נשימה רגועה'],
+      [27.4,'בלי מאמץ, בלי למלא את הריאות עד הסוף'],
+      [32.4,'גם את האוויר נוציא בנחת'],
+      [36.8,'עיקרון שני: נשימה דרך האף בלבד'],
+      [40.2,'נכניס אוויר דרך האף',1],
+      [43.25,'נוציא אוויר דרך האף',2],
+      [47.95,'הפה נשאר סגור ורפוי'],
+      [52.2,'עיקרון שלישי: נשימה סרעפתית'],
+      [56.5,'נכניס אוויר דרך האף',1],
+      [58.5,'נאפשר לבטן להתרחב',1],
+      [63.7,'נוציא אוויר ונרפה את הבטן',2],
+      [67.4,'הבטן חוזרת בעדינות למקומה',2],
+      [70.35,'עיקרון רביעי: עצירה קלה'],
+      [74.85,'נעצור בעדינות אחרי הנשיפה',3],
+      [79.35,'אחרי הנשיפה לא נמהר לשאוף'],
+      [85,'נמתין רגע בנחת',3],
+      [89.4,'רק כל עוד נוח לנו',3],
+      [93.1,'לא עוצרים את הנשימה בכוח',0,'בלי מאמץ'],
+      [100.2,'נמתין לרצון הטבעי לנשום',0,'נקשיב לגוף'],
+      [109.1,'נסמוך על רפלקס הנשימה הטבעי'],
+      [113.6,'נמשיך כשנרגיש צורך לנשום'],
+      [116.55,'נכניס אוויר באיטיות דרך האף',1],
+      [119,'הבטן עולה בעדינות',1],
+      [123.4,'אין צורך לספור את השניות',0,'בקצב שלכם'],
+      [126.5,'משך העצירה יכול להשתנות'],
+      [131,'אם לא נוח, נחזור לנשימה רגילה',0,'נקשיב לגוף'],
+      [136.6,'ננסה יחד שלוש נשימות'],
+      [139.7,'נשב בנוחות, כפות הרגליים על הרצפה'],
+      [144.1,'נרפה את הגוף'],
+      [147,'אפשר להניח יד על הבטן'],
+      [152,'לכל אחד ואחת קצב נשימה שונה'],
+      [156.7,'ננשום בקצב שנוח לנו'],
+      [161.35,'נשימה ראשונה'],
+      [163.18,'נכניס אוויר דרך האף',1],[165.1,'הבטן עולה',1],
+      [166.87,'נוציא אוויר דרך האף',2],[168.68,'הבטן יורדת',2],
+      [170.45,'נעצור בעדינות',3],[173.14,'נמשיך כשנרצה לנשום'],
+      [176,'נשימה שנייה'],
+      [177.62,'נכניס אוויר דרך האף',1],[179.13,'הבטן עולה',1],
+      [181,'נוציא אוויר דרך האף',2],[182.88,'הבטן יורדת',2],
+      [184.94,'נעצור בלי מאמץ',3],[188.1,'ונמשיך'],
+      [189.5,'נשימה שלישית'],
+      [191.08,'נכניס אוויר דרך האף',1],[192.59,'הבטן עולה',1],
+      [194.16,'נוציא אוויר דרך האף',2],[195.99,'הבטן יורדת',2],
+      [197.14,'נעצור שוב בעדינות',3],
+      [199.95,'נחזור על הרצף בנחת',0,'שלושה שלבים'],
+      [202.1,'הכנסת אוויר דרך האף',1],[203.73,'הוצאת אוויר דרך האף',2],
+      [205.1,'ועצירה קלה',3],[206.34,'נחזור על הרצף כעשר פעמים'],
+      [210.9,'הכרנו את השיטה והתנסינו בה'],
+      [214.23,'כעת אפשר לעבור לתרגול']
+    ];
+    let holdView=null;
+    const holdFlow=`<svg viewBox="0 0 1024 1536" aria-hidden="true" fill="none" stroke="#007c83" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 1px 5px #fff)">
+      <g class="flow-in">
+        <path d="M812 170 Q707 265 560 265 m43 -37 -43 37 45 35 M705 791 Q790 774 867 718 m-56 -6 56 6 -14 54"/>
+      </g>
+      <g class="flow-out">
+        <path d="M560 265 Q700 293 832 220 m-55 -14 55 14 -19 52 M867 718 Q790 774 705 791 m31 -46 -31 46 50 23"/>
+      </g>
+      <g class="flow-pause"><circle cx="724" cy="257" r="74" fill="#fffdf4" stroke-width="6"/><path d="M704 230v54m40 -54v54"/></g>
+    </svg>`;
+    function holdScene(v,index,jump){
+      v.index=index;
+      const key=holdScenes[index][1],layer=document.createElement('div');
+      layer.className='hold-layer';layer.dataset.scene=key;
+      const reveal=()=>{
+        if(holdView!==v||v.index!==index||layer.isConnected)return;
+        const old=v.screen.lastElementChild;
+        v.animation?.cancel();v.animation=null;
+        v.screen.replaceChildren(layer);
+        if(old&&!jump&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+          old.setAttribute('aria-hidden','true');v.screen.prepend(old);
+          const a=v.animation=layer.animate([{opacity:0},{opacity:1}],{duration:2350,easing:'ease-in-out'});
+          a.onfinish=()=>{old.remove();if(v.animation===a)v.animation=null};
+          if(currentAudio?.paused)a.pause();
+        }
+      };
+      if(key==='spiral'){layer.append(createSpiralArt());reveal();return}
+      const img=new Image(),paper=document.createElement('div');
+      paper.className='hold-photo';img.alt=holdArt[key][1];
+      img.onload=()=>{
+        paper.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight);
+        paper.append(img);
+        if(key==='demo')paper.insertAdjacentHTML('beforeend',holdFlow);
+        layer.append(paper);reveal();
+      };
+      img.onerror=()=>{layer.append(createSpiralArt());reveal()};
+      img.src='assets/cue-images/'+holdArt[key][0];
+    }
+    function showHold(t){
+      if(!holdView){
+        const v=holdView=mountMind([[0,'שאיפה'],[0,'נשיפה'],[0,'עצירה']]);
+        v.el.classList.add('pmr-frame','hold-frame');
+        v.el.firstChild.setAttribute('aria-label','שלבי הנשימה');
+        v.cache=Object.values(holdArt).map(([file])=>{const img=new Image();img.src='assets/cue-images/'+file;return img});
+      }
+      const v=holdView,idx=mindIndex(holdScenes,t),n=mindIndex(holdWords,t);
+      const jump=v.time>=0&&(t<v.time-.4||t>v.time+2);
+      v.time=t;
+      if(n!==v.prompt){
+        v.prompt=n;
+        const [,words,phase=0]=holdWords[n];
+        v.caption.textContent=words;
+        v.el.dataset.phase=phase;
+        v.steps.forEach((e,i)=>{if(i+1===phase)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')});
+        let title='';
+        if(holdScenes[idx][1]==='spiral'){
+          for(let j=n;j>=0&&holdWords[j][0]>=holdScenes[idx][0];j--){
+            if(holdWords[j][3]){title=holdWords[j][3];break}
+          }
+        }
+        if(title)v.focus.textContent=title;
+        v.focus.setAttribute('aria-hidden',String(!title));
+      }
+      if(v.index!==idx)holdScene(v,idx,jump);
+      else if(jump)v.animation?.finish();
+      const a=v.animation;
+      if(a&&currentAudio?.paused&&a.playState==='running')a.pause();
+      else if(a&&!currentAudio?.paused&&a.playState==='paused')a.play();
+    }
     function updateCueDisplay(){if(!cueStage||!currentAudio||!currentTrackId||countdownActive)return;
+ if(currentTrackId===holdId){showHold(currentAudio.currentTime||0);return}
  if(currentTrackId===pmrId){showPMR(currentAudio.currentTime||0);return}
  if(currentTrackId==='mindfulness'){showMind(currentAudio.currentTime||0);return}
  const c=getActiveCue(currentTrackId,currentAudio.currentTime||0),k=cueKey(c);
@@ -3030,7 +3180,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
  caption.replaceChildren(instruction);
  }
  }
- function clearCueDisplay(){pmrView?.animation?.cancel();pmrView=null;mindView=null;if(!cueStage)return;cueStage.classList.remove('mind-stage');activeCueKey='';cueStage.innerHTML='';cueStage.classList.remove('active','leaving','ashan-stage');}
+ function clearCueDisplay(){holdView?.animation?.cancel();holdView=null;pmrView?.animation?.cancel();pmrView=null;mindView=null;if(!cueStage)return;cueStage.classList.remove('mind-stage');activeCueKey='';cueStage.innerHTML='';cueStage.classList.remove('active','leaving','ashan-stage');}
     function hideEndOverlay(){if(endOverlay)endOverlay.classList.remove('active')}function showEndScreen(){bodyEl.classList.add('playing');visualizer.classList.add('active');hideCountdownOverlay();setVisualizerControls('ended');vizPlay.classList.add('hidden');vizPause.classList.add('hidden');vizStop.classList.add('hidden');stopBreathCoach();stopTimerDisplay(true);clearCueDisplay();resetProgressDisplay();vizCenter.textContent='התרגול הסתיים';vizPauseMessage.textContent='';vizPauseMessage.classList.remove('active');if(endOverlay)endOverlay.classList.add('active');releaseWakeLock()}function returnToMainPracticePage(){hideEndOverlay();hideVisualizer()}function markCardSelectedFromButton(button){const card=button?button.closest('.card'):null;if(!card||card.classList.contains('card-disabled'))return;card.classList.add('card-selecting');setTimeout(()=>card.classList.remove('card-selecting'),260)}
     function resetCountdownVisualState(){
       if(countdownNumber){
@@ -3107,7 +3257,7 @@ function clearCountdown(){finishIntro=null;startNow.disabled=true;countdownActiv
       progressRange.style.setProperty('--pos',Number(progressRange.value)/10+'%');
       progressRange.setAttribute('aria-valuetext',progressCurrent.textContent+' מתוך '+progressDuration.textContent);
     }
-    function updateProgressDisplay(){if(!currentAudio)return;const e=currentAudio.currentTime||0,d=currentAudio.duration||0;progressCurrent.textContent=formatTime(e);progressDuration.textContent=formatTime(d);if(!isSeeking&&Number.isFinite(d)&&d>0)progressRange.value=String(Math.round(e/d*1000));if(!Number.isFinite(d)||d<=0)progressRange.value='0';paintProgress()}function resetProgressDisplay(){progressRange.value='0';progressCurrent.textContent='00:00';progressDuration.textContent='00:00';paintProgress()}function updateTimerDisplay(){if(!vizTimer||!currentAudio||countdownActive)return;vizTimer.textContent=`${formatTime(currentAudio.currentTime||0)} / ${formatTime(currentAudio.duration||0)}`;applyTrackVolumePolicy();updateProgressDisplay();updateCueDisplay()}function startCueChecking(){stopCueChecking();updateCueDisplay();cueCheckInterval=setInterval(updateCueDisplay,currentTrackId.startsWith('thin-smoke-')?65:currentTrackId===pmrId?90:currentTrackId==='mindfulness'?120:450)}function stopCueChecking(){clearInterval(cueCheckInterval);cueCheckInterval=null}function startTimerDisplay(){stopTimerDisplay(false);updateTimerDisplay();timerInterval=setInterval(updateTimerDisplay,1000);startCueChecking()}function stopTimerDisplay(clear=true){clearInterval(timerInterval);timerInterval=null;stopCueChecking();if(clear){vizTimer.textContent='00:00 / 00:00';resetProgressDisplay()}}
+    function updateProgressDisplay(){if(!currentAudio)return;const e=currentAudio.currentTime||0,d=currentAudio.duration||0;progressCurrent.textContent=formatTime(e);progressDuration.textContent=formatTime(d);if(!isSeeking&&Number.isFinite(d)&&d>0)progressRange.value=String(Math.round(e/d*1000));if(!Number.isFinite(d)||d<=0)progressRange.value='0';paintProgress()}function resetProgressDisplay(){progressRange.value='0';progressCurrent.textContent='00:00';progressDuration.textContent='00:00';paintProgress()}function updateTimerDisplay(){if(!vizTimer||!currentAudio||countdownActive)return;vizTimer.textContent=`${formatTime(currentAudio.currentTime||0)} / ${formatTime(currentAudio.duration||0)}`;applyTrackVolumePolicy();updateProgressDisplay();updateCueDisplay()}function startCueChecking(){stopCueChecking();updateCueDisplay();cueCheckInterval=setInterval(updateCueDisplay,currentTrackId.startsWith('thin-smoke-')?65:currentTrackId===holdId?70:currentTrackId===pmrId?90:currentTrackId==='mindfulness'?120:450)}function stopCueChecking(){clearInterval(cueCheckInterval);cueCheckInterval=null}function startTimerDisplay(){stopTimerDisplay(false);updateTimerDisplay();timerInterval=setInterval(updateTimerDisplay,1000);startCueChecking()}function stopTimerDisplay(clear=true){clearInterval(timerInterval);timerInterval=null;stopCueChecking();if(clear){vizTimer.textContent='00:00 / 00:00';resetProgressDisplay()}}
     function setIdle(a){const btn=document.querySelector(`[data-audio="${a.id}"]`),st=document.getElementById(`status-${a.id}`),available=a.dataset.available==='true';if(btn){btn.textContent=available?'▶︎ נגן':'בהכנה';btn.disabled=!available;btn.classList.toggle('disabled',!available)}if(st)st.textContent=available?'מוכן':'בהכנה'}function getButtonForAudio(a){return document.querySelector(`[data-audio="${a.id}"]`)}function getStatusForAudio(a){return document.getElementById(`status-${a.id}`)}function markAudioReady(a){if(a.dataset.configStatus==='ready')a.dataset.available='true';setIdle(a)}function markAudioPreparing(a){a.dataset.available='false';const btn=getButtonForAudio(a),st=getStatusForAudio(a);if(btn){btn.disabled=true;btn.classList.add('disabled')}if(st)st.textContent='בהכנה'}
     function resetBreathCircleAnimation(m){breathCircle.classList.remove('inhale','exhale');void breathCircle.offsetWidth;breathCircle.classList.add(m)}function renderBreathCoach(){if(breathPhaseMode==='inhale'){breathPhase.textContent='שאיפה דרך האף';breathInstruction.textContent='הבטן עולה קלות'}else{breathPhase.textContent='נשיפה דרך הפה';breathInstruction.textContent='הבטן יורדת'}breathCount.textContent=String(breathSecondsLeft);resetBreathCircleAnimation(breathPhaseMode)}function stopBreathCoach(){clearInterval(breathTimer);breathTimer=null;breathCoach.classList.remove('active');breathCircle.classList.remove('inhale','exhale')}function startBreathCoach(){stopBreathCoach();breathCoach.classList.add('active');breathPhaseMode='inhale';breathSecondsLeft=3;renderBreathCoach();breathTimer=setInterval(()=>{breathSecondsLeft-=1;if(breathSecondsLeft<=0){if(breathPhaseMode==='inhale'){breathPhaseMode='exhale';breathSecondsLeft=4}else{breathPhaseMode='inhale';breathSecondsLeft=3}renderBreathCoach()}else breathCount.textContent=String(breathSecondsLeft)},1000)}function updateBreathCoachForTitle(title){stopBreathCoach()}
     let playerIdleTimer;
@@ -3206,7 +3356,7 @@ function clearCountdown(){finishIntro=null;startNow.disabled=true;countdownActiv
       setVisualizerControls('manual-start');
       if(audio.dataset.originalRecording){directRecording.href=audio.dataset.originalRecording;directRecording.hidden=false;}
     }
-    const knownRecordings={'thin-smoke-intro':[263.46,5270587],'thin-smoke-practice':[161.10,3223554],
+    const knownRecordings={[holdId]:[217.66,3483732],'thin-smoke-intro':[263.46,5270587],'thin-smoke-practice':[161.10,3223554],
       'progressive-muscle-relaxation':[710.2,12716424],mindfulness:[793.8,12514358],
       'diaphragmatic-breathing-intro':[326.5,6686548],'diaphragmatic-breathing-practice':[242.4,4215197],
       'diaphragmatic-breathing':[326.5,6686548]
@@ -3384,7 +3534,7 @@ function bindCardClickEvents(){
   
       function playBreathingTrack(track){
         if(track.available === false)return;
-        if(!(cuesByTrack[track.id]||[]).length)refreshCuesForTrack(track.id).then(()=>{if(currentTrackId===track.id)updateCueDisplay()});
+        if(track.id!==holdId&&!(cuesByTrack[track.id]||[]).length)refreshCuesForTrack(track.id).then(()=>{if(currentTrackId===track.id)updateCueDisplay()});
         activeCueKey='';
         const displayTitle = `${track.groupTitle || 'הרפיית נשימה סרעפתית'} — ${track.title}`;
         const audioId = `audio-${track.id}`;
@@ -3468,19 +3618,21 @@ function bindCardClickEvents(){
     function setupSplitCards(){
       const groups=[
         ['diaphragmatic-breathing','הרפיית נשימה סרעפתית',true],
-        ['diaphragmatic-breathing-holds','נשימה סרעפתית עם עצירות',false],
+        ['diaphragmatic-breathing-holds','נשימה סרעפתית עם עצירות',true,false],
         ['thin-smoke','הרפיית עש״ן ד״ק',true]
       ];
-      for(const [group,groupTitle,available] of groups){
+      for(const [group,groupTitle,introReady,practiceReady=introReady] of groups){
         const card=grid.querySelector(`.card[data-track-id="${group}"]`);
         if(!card)continue;
-        card.className='card breathing-split-card'+(available?'':' card-disabled');
-        card.setAttribute('aria-disabled',String(!available));
+        const enabled=introReady||practiceReady;
+        card.className='card breathing-split-card'+(enabled?'':' card-disabled');
+        card.setAttribute('aria-disabled',String(!enabled));
         card.innerHTML=cardHeader(group,groupTitle)+'<div class="breathing-split-options"></div>';
         for(const type of ['intro','practice']){
           const id=group+'-'+type, intro=type==='intro', title=intro?'הקנייה (מתחילים)':'תרגול';
           const option=document.createElement('div');
-          option.className='breathing-half';
+          const available=intro?introReady:practiceReady;
+          option.className='breathing-half'+(available?'':' pending');
           option.dataset.trackId=id;
           option.innerHTML=`<h4>${intro?'הקנייה <small>(מתחילים)</small>':'תרגול'}</h4>
             <div class="breathing-duration">${available?'משך: '+trackTime(id):''}</div>
