@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 351 | נשימה דו־פעימתית | 25.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=351 -->
+<!-- INDEX_VERSION: 352 | נשימה דו־פעימתית | 25.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=352 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="351" />
+  <meta name="app-version" content="352" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -2034,7 +2034,7 @@
 </style><style>
 .dualSummary{display:grid;gap:3cqh;width:min(92cqw,140cqh);font-size:min(5.5cqw,7cqh,36px);color:#194a51;line-height:1.22}
 .dualSummary>div{display:flex;align-items:center;gap:3%;padding-inline:4%;height:26cqh;border-radius:4cqh;background:#ffffffb0;border:2px solid #cee4e1;transition:background .5s,border-color .5s}
-.dualSummary strong{display:block;font-size:1.27em}
+.dualSummary strong{display:block;text-wrap:balance;font-size:min(1.27em,7.4cqh);line-height:1.08}
 .dualSummary svg{width:22%;height:80%;flex:none}
 .dual[data-phase="1"] .dualSummary>div:first-child,.dual[data-phase="2"] .dualSummary>div:nth-child(2),.dual[data-phase="3"] .dualSummary>div:last-child{background:#cbf2e9;border-color:#23807c}
 </style></head>
@@ -2042,10 +2042,10 @@
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=351" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=352" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 351 | 25.12.2026</div>
+        <div class="version-line">גרסה 352 | 25.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -2063,7 +2063,7 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=351" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=352" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-visual-area"><div class="viz-core"><div class="viz-center">
@@ -2094,7 +2094,7 @@
   </div>
   </div>
   <script>
-    const APP_VERSION='351';
+    const APP_VERSION='352';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -2432,7 +2432,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=351');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=352');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -3351,7 +3351,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       if(key==='recap'){
         layer.classList.add('scientific');
         const cup=(y)=>`<path fill="#fff" d="M17 31H117Q115 100 67 100Q19 100 17 31ZM117 41C157 25 148 81 105 81"/><path fill="#92d8ed" stroke="none" d="M24 ${y}H110Q105 95 67 95Q29 95 24 ${y}"/><path d="M15 108H120" stroke="#bb965e"/>`;
-        const rows=[['שאיפה ראשונה','דרך האף',cup(54)],['שאיפה משלימה','מעט אוויר נוסף דרך האף',cup(39)+'<path d="M66 3Q45 29 66 29T66 3" fill="#9de0f7"/>'],['נשיפה ארוכה','לאט דרך הפה',scienceSlides.sigh[2]]];
+        const rows=[['פעימה 1 - שאיפה','דרך האף',cup(54)],['פעימה 2 - שאיפה משלימה','מעט אוויר נוסף דרך האף',cup(39)+'<path d="M66 3Q45 29 66 29T66 3" fill="#9de0f7"/>'],['נשיפה ארוכה','לאט דרך הפה',scienceSlides.sigh[2]]];
         layer.innerHTML='<div class="dualSummary">'+rows.map(([title,detail,art])=>`<div><svg aria-hidden="true" viewBox="0 0 160 120" stroke="#236267" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${art}</svg><div><strong>${title}</strong>${detail}</div></div>`).join('')+'</div>';
         reveal();return
       }
@@ -3854,7 +3854,7 @@ function bindCardClickEvents(){
           audio.id = audioId;
           audio.preload = 'auto';
           audio.playsInline = true;
-          audio.src = isHold(track.id) ? track.audio+'?v=351' : track.audio;
+          audio.src = isHold(track.id) ? track.audio+'?v=352' : track.audio;
           audio.dataset.available = 'true';
           audio.dataset.configStatus = 'ready';
           audio.dataset.trackId = track.id;
