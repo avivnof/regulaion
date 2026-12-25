@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 350 | נשימה דו־פעימתית | 25.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=350 -->
+<!-- INDEX_VERSION: 351 | נשימה דו־פעימתית | 25.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=351 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="350" />
+  <meta name="app-version" content="351" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -2031,15 +2031,21 @@
 .cupStep text{fill:#22545a}
 .cupStep.lit rect{fill:#146b71}
 .cupStep.lit text{fill:white}
+</style><style>
+.dualSummary{display:grid;gap:3cqh;width:min(92cqw,140cqh);font-size:min(5.5cqw,7cqh,36px);color:#194a51;line-height:1.22}
+.dualSummary>div{display:flex;align-items:center;gap:3%;padding-inline:4%;height:26cqh;border-radius:4cqh;background:#ffffffb0;border:2px solid #cee4e1;transition:background .5s,border-color .5s}
+.dualSummary strong{display:block;font-size:1.27em}
+.dualSummary svg{width:22%;height:80%;flex:none}
+.dual[data-phase="1"] .dualSummary>div:first-child,.dual[data-phase="2"] .dualSummary>div:nth-child(2),.dual[data-phase="3"] .dualSummary>div:last-child{background:#cbf2e9;border-color:#23807c}
 </style></head>
 <body>
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=350" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=351" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 350 | 25.12.2026</div>
+        <div class="version-line">גרסה 351 | 25.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -2057,7 +2063,7 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=350" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=351" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-visual-area"><div class="viz-core"><div class="viz-center">
@@ -2088,7 +2094,7 @@
   </div>
   </div>
   <script>
-    const APP_VERSION='350';
+    const APP_VERSION='351';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -2426,7 +2432,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=350');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=351');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -3215,6 +3221,10 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       <g class="flow-pause"><circle cx="724" cy="257" r="74" fill="#fffdf4" stroke-width="6"/><path d="M704 230v54m40 -54v54"/></g>
     </svg>`;
     const scienceSlides={
+      natural:['תנועה טבעית','הבטן ובית החזה נעים מעצמם','<circle cx="85" cy="46" r="31" fill="#ffe5ae" stroke="none"/><path fill="#c0e9ee" d="M9 74Q25 53 48 70T94 70T151 69V90Q127 75 99 92T47 90T9 94Z"/><path d="M23 108Q40 96 60 107T104 106T140 104" stroke-width="3"/>'],
+      feather:['נשימה נינוחה','אין צורך לנשום בכוח','<path fill="#c9ede4" d="M42 86Q33 33 131 12Q136 52 110 70L91 69L98 79Q78 93 42 86Z"/><path d="M22 104L109 34M58 75L59 53M76 60L98 56"/><path d="M76 104Q100 94 116 102T147 97" stroke-width="3"/>'],
+      listenBody:['נקשיב לגוף','אפשר לחזור לנשימה רגילה בכל רגע','<path fill="#f8dcd3" d="M81 82C-13 28 57 -9 81 26C110 -10 171 33 81 82Z"/><path d="M9 79L47 105Q56 111 78 97M151 79L113 105Q104 111 82 97M32 80L52 91M128 80L108 91"/>'],
+
       sigh:['אנחה פיזיולוגית','דפוס נשימה טבעי','<path d="M17 53H95C133 53 125 14 104 19Q93 20 92 31M8 70H130Q160 70 146 46M28 87H90C120 87 106 120 86 106"/><circle cx="22" cy="32" r="8" fill="#f8d9a5"/>'],
       study:['חמש דקות ביום','במשך חודש','<rect x="24" y="22" width="94" height="82" rx="12" fill="#d5f0e9"/><path d="M24 45H118M47 12V31M95 12V31M41 64H53M68 64H80M41 82H53"/><circle cx="113" cy="80" r="31" fill="#fff2cf"/><path d="M113 61V80L127 87"/>'],
       results:['ממצאי המחקר','שיפור במצב הרוח וירידה בקצב הנשימה','<circle cx="60" cy="59" r="46" fill="#ffedc3"/><path d="M40 48h3M74 48h3M38 70Q58 91 80 70M132 22V96M116 79L132 96L148 79"/>'],
@@ -3225,7 +3235,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       return `<div class="research"><svg viewBox="-10 -8 180 136" fill="none" stroke="#24686b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art}</svg>
       <strong>${title}</strong><div>${detail}</div>${['study','results'].includes(key)?'<small dir="ltr">Balban et al. · Stanford · 2023</small>':''}</div>`;
     }
-    const dualScenes=[[0,'welcome'],[6,'grove'],[17,'sigh'],[22.6,'study'],[33.6,'results'],[39.5,'pattern'],[52,'demo'],[70.4,'tea'],[82,'demo'],[97.4,'spiral'],[126.4,'sit'],[151.4,'orb'],[189.1,'sit'],[204,'welcome']];
+    const dualScenes=[[0,'welcome'],[6,'grove'],[17,'sigh'],[22.6,'study'],[33.6,'results'],[39.5,'pattern'],[52,'demo'],[70.4,'tea'],[82,'demo'],[97.4,'natural'],[111.4,'feather'],[120.2,'listenBody'],[126.4,'sit'],[151.4,'orb'],[189.1,'sit'],[194.1,'recap'],[204.2,'welcome']];
     const dualWords=[
 [0,'נשימה דו־פעימתית'],
 [6,'נלמד דרך פשוטה לנשום',0,'נשימה דו־פעימתית'],
@@ -3338,6 +3348,13 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
           if(currentAudio?.paused)a.pause();
         }
       };
+      if(key==='recap'){
+        layer.classList.add('scientific');
+        const cup=(y)=>`<path fill="#fff" d="M17 31H117Q115 100 67 100Q19 100 17 31ZM117 41C157 25 148 81 105 81"/><path fill="#92d8ed" stroke="none" d="M24 ${y}H110Q105 95 67 95Q29 95 24 ${y}"/><path d="M15 108H120" stroke="#bb965e"/>`;
+        const rows=[['שאיפה ראשונה','דרך האף',cup(54)],['שאיפה משלימה','מעט אוויר נוסף דרך האף',cup(39)+'<path d="M66 3Q45 29 66 29T66 3" fill="#9de0f7"/>'],['נשיפה ארוכה','לאט דרך הפה',scienceSlides.sigh[2]]];
+        layer.innerHTML='<div class="dualSummary">'+rows.map(([title,detail,art])=>`<div><svg aria-hidden="true" viewBox="0 0 160 120" stroke="#236267" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${art}</svg><div><strong>${title}</strong>${detail}</div></div>`).join('')+'</div>';
+        reveal();return
+      }
       if(scienceSlides[key]){layer.classList.add('scientific');layer.innerHTML=scienceSlide(key);reveal();return}
       if(key==='tea'){teaScene(v,layer);reveal();return}
       if(key==='orb'){dualOrb(v,layer);reveal();return}
@@ -3837,7 +3854,7 @@ function bindCardClickEvents(){
           audio.id = audioId;
           audio.preload = 'auto';
           audio.playsInline = true;
-          audio.src = isHold(track.id) ? track.audio+'?v=350' : track.audio;
+          audio.src = isHold(track.id) ? track.audio+'?v=351' : track.audio;
           audio.dataset.available = 'true';
           audio.dataset.configStatus = 'ready';
           audio.dataset.trackId = track.id;
