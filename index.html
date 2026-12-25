@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 341 | נשימה דו־פעימתית | 25.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=341 -->
+<!-- INDEX_VERSION: 342 | נשימה דו־פעימתית | 25.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=342 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="341" />
+  <meta name="app-version" content="342" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -1994,15 +1994,27 @@
 [data-phase="2"] .air-ball{filter:hue-rotate(-24deg)}
 [data-phase="3"] .air-ball{filter:hue-rotate(74deg)}
 @media(prefers-reduced-motion:reduce){.air-ball{transform:scale(.8)!important}}
+</style><style>
+.dual .hold-layer.scientific{background:radial-gradient(circle at 15% 5%,#cde9ed88,transparent 50%),linear-gradient(150deg,#fffefa,#eef8f5);container-type:size}
+.research{text-align:center;color:#194a51;display:grid;justify-items:center;gap:3cqh;width:94%;text-wrap:balance;font-size:min(6.6cqw,9cqh,36px);line-height:1.2}
+.research strong{font-size:1.34em}
+.research svg{overflow:visible;height:min(34cqh,44cqw);background:#ffffffa6;border-radius:50%;padding:2cqh;box-sizing:border-box}
+.research small{font-size:.74em;color:#426069;border-top:1px solid #83bbb9;padding-top:2cqh}
+.dual.hold-frame ol li::after{transition:opacity .14s}.dual .hold-photo{container-type:inline-size}
+.dual .beat{position:absolute;pointer-events:none;opacity:0;transition:opacity .26s;right:3%;top:2%;font:bold min(7.8cqw,36px)/1.14 Arial;color:white;background:#09656c;border:2px solid white;box-shadow:0 3px 8px #18343c33;padding:.16em .54em;border-radius:1em;white-space:nowrap}
+.dual .beat2{background:#226451}
+.dual [data-scene=orb] .beat{right:50%;top:50%;transform:translate(50%,-50%);font-size:min(8cqw,9cqh,42px)}
+.dual[data-phase="1"] .beat1,.dual[data-phase="2"] .beat2{opacity:1}
+@media(prefers-reduced-motion:reduce){.dual .beat{transition:none}}
 </style></head>
 <body>
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=341" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=342" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 341 | 25.12.2026</div>
+        <div class="version-line">גרסה 342 | 25.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -2020,7 +2032,7 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=341" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=342" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-visual-area"><div class="viz-core"><div class="viz-center">
@@ -2051,7 +2063,7 @@
   </div>
   </div>
   <script>
-    const APP_VERSION='341';
+    const APP_VERSION='342';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -2389,7 +2401,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=341');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=342');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -3176,7 +3188,19 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       </g>
       <g class="flow-pause"><circle cx="724" cy="257" r="74" fill="#fffdf4" stroke-width="6"/><path d="M704 230v54m40 -54v54"/></g>
     </svg>`;
-    const dualScenes=[[0,'welcome'],[6,'spiral'],[52,'demo'],[97.4,'spiral'],[126.4,'sit'],[151.4,'orb'],[189.1,'demo'],[204,'end']];
+    const scienceSlides={
+      lungs:['נשימה דו־פעימתית','נשימה וויסות העוררות','<path fill="#a1ded8" d="M71 34Q48 18 26 78T64 99Q74 93 71 34Z"/><path fill="#c2dcec" d="M89 34Q112 18 134 78T96 99Q86 93 89 34Z"/><path d="M80 9V51L49 77M80 51L111 77M60 68V52M100 68V52"/>'],
+      sigh:['אנחה פיזיולוגית','דפוס נשימה טבעי','<path d="M17 53H95C133 53 125 14 104 19Q93 20 92 31M8 70H130Q160 70 146 46M28 87H90C120 87 106 120 86 106"/><circle cx="22" cy="32" r="8" fill="#f8d9a5"/>'],
+      study:['חמש דקות ביום','במשך חודש','<rect x="24" y="22" width="94" height="82" rx="12" fill="#d5f0e9"/><path d="M24 45H118M47 12V31M95 12V31M41 64H53M68 64H80M41 82H53"/><circle cx="113" cy="80" r="31" fill="#fff2cf"/><path d="M113 61V80L127 87"/>'],
+      results:['ממצאי המחקר','שיפור במצב הרוח וירידה בקצב הנשימה','<circle cx="60" cy="59" r="46" fill="#ffedc3"/><path d="M40 48h3M74 48h3M38 70Q58 91 80 70M132 22V96M116 79L132 96L148 79"/>'],
+      pattern:['שתי שאיפות ונשיפה אחת','שאיפה, השלמה ונשיפה ארוכה','<path d="M6 96Q19 96 39 45H54Q62 45 69 22H81Q102 91 154 96" stroke-width="7"/><circle cx="39" cy="45" r="7" fill="#8adccf"/><circle cx="69" cy="22" r="7" fill="#ffe2ac"/>']
+    };
+    function scienceSlide(key){
+      const [title,detail,art]=scienceSlides[key];
+      return `<div class="research"><svg viewBox="-10 -8 180 136" fill="none" stroke="#24686b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art}</svg>
+      <strong>${title}</strong><div>${detail}</div>${['study','results'].includes(key)?'<small dir="ltr">Balban et al. · Stanford · 2023</small>':''}</div>`;
+    }
+    const dualScenes=[[0,'welcome'],[6,'lungs'],[17,'sigh'],[22.6,'study'],[33.6,'results'],[39.5,'pattern'],[52,'demo'],[97.4,'spiral'],[126.4,'sit'],[151.4,'orb'],[189.1,'demo'],[204,'end']];
     const dualWords=[
 [0,'נשימה דו־פעימתית'],
 [6,'נלמד דרך פשוטה לנשום',0,'נשימה דו־פעימתית'],
@@ -3211,13 +3235,14 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
 [189.1,'נחזור לנשימה רגילה וטבעית'],[194.7,'נזכור את שלושת השלבים'],
 [197.1,'שאיפה ראשונה דרך האף',1],[198.8,'שאיפה קטנה ומשלימה דרך האף',2],[201.8,'נשיפה ארוכה ואיטית דרך הפה',3],
 [204.2,'הכרנו את הנשימה הדו־פעימתית'],[208.4,'התרגול הנפרד בהכנה'],[210.3,'אפשר לתרגל חמש דקות ביום'],[214,'תודה ויום טוב']];
+    const beatLabel='<b class="beat beat1">פעימה 1</b><b class="beat beat2">פעימה 2</b>';
     const dualFlow=holdFlow.slice(0,holdFlow.indexOf('<g'))+`
       <g class="flow-in"><path d="M853 150 Q750 265 560 265 m43 -37 -43 37 45 35"/></g>
       <g class="flow-out" stroke="#237556"><path d="M720 224 Q654 265 560 265 m43 -37 -43 37 45 35"/></g>
       <g class="flow-pause" stroke="#74568f"><path d="M560 306 Q705 413 905 333 m-58 -23 58 23 -29 54"/></g></svg>`;
     function dualOrb(v,layer){
       layer.innerHTML='<div class="air-ball" aria-hidden="true"></div>';
-      const ball=layer.firstChild,cycles=[[153.9,155.8,159.3,165.5],[167,168.98,171.1,177.7],[179.55,181,182.43,188.8]];
+      layer.insertAdjacentHTML('beforeend',beatLabel);const ball=layer.firstChild,cycles=[[153.9,155.8,159.3,165.5],[167,168.98,171.1,177.7],[179.55,181,182.43,188.8]];
       function draw(){
         if(holdView!==v||!layer.isConnected||!currentAudio)return;
         const t=currentAudio.currentTime;
@@ -3247,6 +3272,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
           if(currentAudio?.paused)a.pause();
         }
       };
+      if(scienceSlides[key]){layer.classList.add('scientific');layer.innerHTML=scienceSlide(key);reveal();return}
       if(key==='orb'){dualOrb(v,layer);reveal();return}
       if(key==='spiral'){layer.append(createSpiralArt());reveal();return}
       const img=new Image(),paper=document.createElement('div');
@@ -3254,7 +3280,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       img.onload=()=>{
         paper.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight);
         paper.append(img);
-        if(key==='demo')paper.insertAdjacentHTML('beforeend',currentTrackId===dualId?dualFlow:holdFlow);
+        if(key==='demo')paper.insertAdjacentHTML('beforeend',currentTrackId===dualId?dualFlow+beatLabel:holdFlow);
         layer.append(paper);reveal();
       };
       img.onerror=()=>{layer.append(createSpiralArt());reveal()};
@@ -3735,7 +3761,7 @@ function bindCardClickEvents(){
           audio.id = audioId;
           audio.preload = 'auto';
           audio.playsInline = true;
-          audio.src = isHold(track.id) ? track.audio+'?v=341' : track.audio;
+          audio.src = isHold(track.id) ? track.audio+'?v=342' : track.audio;
           audio.dataset.available = 'true';
           audio.dataset.configStatus = 'ready';
           audio.dataset.trackId = track.id;
