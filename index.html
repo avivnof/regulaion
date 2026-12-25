@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 344 | נשימה דו־פעימתית | 25.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=344 -->
+<!-- INDEX_VERSION: 345 | נשימה דו־פעימתית | 25.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=345 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="344" />
+  <meta name="app-version" content="345" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -2001,9 +2001,9 @@
 .research svg{overflow:visible;height:min(34cqh,44cqw);background:#ffffffa6;border-radius:50%;padding:2cqh;box-sizing:border-box}
 .research small{font-size:.74em;color:#426069;border-top:1px solid #83bbb9;padding-top:2cqh}
 .dual.hold-frame ol li::after{transition:opacity .14s}.dual .hold-photo{container-type:inline-size}
-.dual .beat{position:absolute;pointer-events:none;opacity:0;transition:opacity .26s;right:3%;top:2%;font:bold min(7.8cqw,36px)/1.14 Arial;color:white;background:#09656c;border:2px solid white;box-shadow:0 3px 8px #18343c33;padding:.16em .54em;border-radius:1em;white-space:nowrap}
+.dual .beat{position:absolute;pointer-events:none;opacity:0;transition:opacity .26s;right:3%;top:1%;padding-inline:.32em;font:bold min(10.2cqw,48px)/1.14 Arial;color:white;background:#09656c;border:2px solid white;box-shadow:0 3px 8px #18343c33;padding:.16em .54em;border-radius:1em;white-space:nowrap}
 .dual .beat2{background:#226451}
-.dual [data-scene=orb] .beat{right:50%;top:50%;transform:translate(50%,-50%);font-size:min(8cqw,9cqh,42px)}
+.dual [data-scene=orb] .beat{right:50%;top:50%;transform:translate(50%,-50%);font-size:min(10.6cqw,11.8cqh,58px)}
 .dual[data-phase="1"] .beat1,.dual[data-phase="2"] .beat2{opacity:1}
 @media(prefers-reduced-motion:reduce){.dual .beat{transition:none}}
 </style><style>
@@ -2015,15 +2015,21 @@
 @keyframes breath344{0%,100%{transform:scale(1);opacity:.74}42%{transform:scale(.42,.65);opacity:.36}}
 .dual[data-rest=true] :is(.canopy,.softAir,.twigAir){animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.canopy,.softAir,.twigAir{animation:none!important}}
+</style><style>
+.dual .hold-photo .beat{padding:.12em .35em}
+.dual[data-phase="1"] .air-ball{filter:brightness(.73)}
+.dual[data-phase="2"] .air-ball{filter:hue-rotate(-24deg) brightness(.73)}
+.dual .outWords{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:bold min(10.6cqmin,68px)/1.1 Arial;color:white;text-shadow:0 2px 5px #15344c;opacity:0;transition:opacity .22s;background:radial-gradient(ellipse,#15364dbc 12%,#16355290 44%,transparent 70%);border-radius:50%}
+.dual[data-phase="3"] .outWords{opacity:1}
 </style></head>
 <body>
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=344" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=345" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 344 | 25.12.2026</div>
+        <div class="version-line">גרסה 345 | 25.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -2041,7 +2047,7 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=344" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=345" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-visual-area"><div class="viz-core"><div class="viz-center">
@@ -2072,7 +2078,7 @@
   </div>
   </div>
   <script>
-    const APP_VERSION='344';
+    const APP_VERSION='345';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -2410,7 +2416,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=344');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=345');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -3209,7 +3215,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       return `<div class="research"><svg viewBox="-10 -8 180 136" fill="none" stroke="#24686b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art}</svg>
       <strong>${title}</strong><div>${detail}</div>${['study','results'].includes(key)?'<small dir="ltr">Balban et al. · Stanford · 2023</small>':''}</div>`;
     }
-    const dualScenes=[[0,'welcome'],[6,'grove'],[17,'sigh'],[22.6,'study'],[33.6,'results'],[39.5,'pattern'],[52,'demo'],[97.4,'spiral'],[126.4,'sit'],[151.4,'orb'],[189.1,'demo'],[204,'end']];
+    const dualScenes=[[0,'welcome'],[6,'grove'],[17,'sigh'],[22.6,'study'],[33.6,'results'],[39.5,'pattern'],[52,'demo'],[97.4,'spiral'],[126.4,'sit'],[151.4,'orb'],[189.1,'demo'],[204,'welcome']];
     const dualWords=[
 [0,'נשימה דו־פעימתית'],
 [6,'נלמד דרך פשוטה לנשום',0,'נשימה דו־פעימתית'],
@@ -3250,7 +3256,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       <g class="flow-out" stroke="#237556"><path d="M720 224 Q654 265 560 265 m43 -37 -43 37 45 35"/></g>
       <g class="flow-pause" stroke="#74568f"><path d="M560 306 Q705 413 905 333 m-58 -23 58 23 -29 54"/></g></svg>`;
     function dualOrb(v,layer){
-      layer.innerHTML='<div class="air-ball" aria-hidden="true"></div>';
+      layer.innerHTML='<div class="air-ball" aria-hidden="true"><b class="outWords">נשיפה איטית<br>החוצה</b></div>';
       layer.insertAdjacentHTML('beforeend',beatLabel);const ball=layer.firstChild,cycles=[[153.9,155.8,159.3,165.5],[167,168.98,171.1,177.7],[179.55,181,182.43,188.8]];
       function draw(){
         if(holdView!==v||!layer.isConnected||!currentAudio)return;
@@ -3779,7 +3785,7 @@ function bindCardClickEvents(){
           audio.id = audioId;
           audio.preload = 'auto';
           audio.playsInline = true;
-          audio.src = isHold(track.id) ? track.audio+'?v=344' : track.audio;
+          audio.src = isHold(track.id) ? track.audio+'?v=345' : track.audio;
           audio.dataset.available = 'true';
           audio.dataset.configStatus = 'ready';
           audio.dataset.trackId = track.id;
