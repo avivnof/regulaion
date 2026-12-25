@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 343 | נשימה דו־פעימתית | 25.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=343 -->
+<!-- INDEX_VERSION: 344 | נשימה דו־פעימתית | 25.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=344 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="343" />
+  <meta name="app-version" content="344" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -2006,15 +2006,24 @@
 .dual [data-scene=orb] .beat{right:50%;top:50%;transform:translate(50%,-50%);font-size:min(8cqw,9cqh,42px)}
 .dual[data-phase="1"] .beat1,.dual[data-phase="2"] .beat2{opacity:1}
 @media(prefers-reduced-motion:reduce){.dual .beat{transition:none}}
+</style><style>
+.canopy{position:absolute;inset:0;mask-image:linear-gradient(black 0 25%,transparent 30%);transform-origin:14% 10%;animation:rustle 3.6s ease-in-out infinite alternate}
+.twigAir,.softAir{transform-origin:322px 486px;animation:drift344 5s ease-in-out infinite alternate}
+.softAir{animation:breath344 6.2s ease-in-out infinite}
+@keyframes rustle{from{transform:scale(1.018) skewX(-1deg)}to{transform:scale(1.035) skewX(3deg) rotate(1deg)}}
+@keyframes drift344{from{transform:translate(-7%,1%);opacity:.32}to{transform:translate(7%,-1%);opacity:.75}}
+@keyframes breath344{0%,100%{transform:scale(1);opacity:.74}42%{transform:scale(.42,.65);opacity:.36}}
+.dual[data-rest=true] :is(.canopy,.softAir,.twigAir){animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.canopy,.softAir,.twigAir{animation:none!important}}
 </style></head>
 <body>
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=343" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=344" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 343 | 25.12.2026</div>
+        <div class="version-line">גרסה 344 | 25.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -2032,7 +2041,7 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=343" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=344" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-visual-area"><div class="viz-core"><div class="viz-center">
@@ -2063,7 +2072,7 @@
   </div>
   </div>
   <script>
-    const APP_VERSION='343';
+    const APP_VERSION='344';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -2401,7 +2410,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=343');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=344');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -3116,7 +3125,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       [223.7,'נחזור בנחת להמשך היום'],[226.9,'תודה שתרגלתם.ן']
     ];
     const holdArt={
-      grove:['grove343.webp','האישה נושמת בחיוך קל בכורסת עץ בין עצים ברוח עדינה'],
+      grove:['breeze344.webp','האישה נשענת בכיסא נוח ליד האגם, ציפורים על ענף ועלים נעים ברוח'],
       welcome:['02_woman_waving_books_hebrew.jpg','ברכת שלום בכורסה הכחולה'],
       sit:['04-woman-in-sunlit-armchair.jpg','ישיבה נינוחה בכורסה'],
       demo:['hold333.webp','יד על הבטן, הפה סגור ורפוי'],
@@ -3280,6 +3289,14 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
       img.onload=()=>{
         paper.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight);
         paper.append(img);
+        if(key==='grove'){
+          const leaves=img.cloneNode();leaves.alt='';leaves.className='canopy';paper.append(leaves);
+          paper.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 1254 1254" aria-hidden="true" fill="none" stroke-linecap="round">
+            <defs><linearGradient id="air344"><stop stop-color="#699db0" stop-opacity="0"/><stop offset=".26" stop-color="#538ba1"/><stop offset=".75" stop-color="#749eb3"/><stop offset="1" stop-color="#6da3ba" stop-opacity="0"/></linearGradient></defs>
+            <g class="twigAir" stroke="url(#air344)" stroke-width="6"><path d="M312 260 C560 190 705 434 960 314 S1180 247 1280 244"/><path stroke-width="3" d="M415 247 C623 250 705 400 927 308 S1100 233 1190 220"/></g>
+            <g class="softAir" stroke="url(#air344)" stroke-width="8"><path d="M322 481 C465 480 517 360 700 419 S920 515 1080 427"/><path stroke-width="4" d="M335 497 C488 482 510 400 672 443 S890 544 1020 477"/></g>
+          </svg>`);
+        }
         if(key==='demo')paper.insertAdjacentHTML('beforeend',currentTrackId===dualId?dualFlow+beatLabel:holdFlow);
         layer.append(paper);reveal();
       };
@@ -3331,6 +3348,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         if(title)v.focus.textContent=title;
         v.focus.setAttribute('aria-hidden',String(!title));
       }
+      if(currentTrackId===dualId)v.el.dataset.rest=String(currentAudio.paused);
       if(v.index!==idx)holdScene(v,idx,jump,holdScenes);
       else if(jump)v.animation?.finish();
       const a=v.animation;
@@ -3761,7 +3779,7 @@ function bindCardClickEvents(){
           audio.id = audioId;
           audio.preload = 'auto';
           audio.playsInline = true;
-          audio.src = isHold(track.id) ? track.audio+'?v=343' : track.audio;
+          audio.src = isHold(track.id) ? track.audio+'?v=344' : track.audio;
           audio.dataset.available = 'true';
           audio.dataset.configStatus = 'ready';
           audio.dataset.trackId = track.id;
