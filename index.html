@@ -1,12 +1,12 @@
-<!-- INDEX_VERSION: 353 | נשימה דו־פעימתית | 25.12.2026 -->
-<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=353 -->
+<!-- INDEX_VERSION: 354 | נשימה דו־פעימתית | 25.12.2026 -->
+<!-- LIVE_SITE: https://avivnof.github.io/regulaion/?v=354 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f9fb0" />
-  <meta name="app-version" content="353" />
+  <meta name="app-version" content="354" />
   <title>אתר ההרפיות | ד״ר אביב נוף</title>
   <style>
     :root{--ink:#1d3340;--muted:#647681;--deep:#314c5b;--teal:#4e9fb0;--shadow:0 22px 55px rgba(48,72,86,.16);--soft:0 10px 28px rgba(48,72,86,.12);--glass:rgba(255,255,255,.74)}
@@ -2045,15 +2045,31 @@
 .findingPair>div+div{background:linear-gradient(160deg,#f4ffff,#d7eeed);border-color:#b8dedf}
 .findingPair svg{width:94%;height:min(28cqh,28cqw)}
 .findings small{color:#426069;font:normal min(4.2cqw,5cqh,23px) Arial}
+</style><style>
+.player-header{container-type:inline-size}
+.nofMark{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:7px;font:bold 17px/1.05 Arial;color:#12465c;pointer-events:none}
+.nofMark i{display:block;width:43px;aspect-ratio:1;border-radius:50%;background:url('assets/nof-logo.jpg?v=354') center 17%/200% auto no-repeat}
+@container (min-width:690px){.player-header #vizCenter{padding-inline:165px 55px;font-size:clamp(18px,2.65cqw,23px);line-height:1.14}}
+@container (max-width:689px){
+ .nofMark{gap:4px;font-size:14px;width:90px}
+ .nofMark i{flex:0 0 34px}
+ .player-header #vizCenter{padding-inline:100px 46px;font-size:17px;line-height:1.13}
+}
+@container (max-width:485px){
+ .nofMark{width:69px;right:0;flex-direction:column;gap:2px;font-size:11px}
+ .nofMark i{width:30px;flex:0 0 30px}
+ .player-header #vizCenter{padding-inline:71px 45px;font-size:clamp(14px,4.9cqw,18px);line-height:1.12;padding-block:1px}
+}
+@media(max-height:480px){.player-header #vizCenter{font-size:16px;line-height:1.1;padding-block:0}.nofMark i{width:32px}}
 </style></head>
 <body>
   <main class="shell">
     <section class="hero">
       <div class="brand">
-        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=353" alt="לוגו מכון נוף" /></div>
+        <div class="logo-wrap"><img src="assets/nof-logo.jpg?v=354" alt="לוגו מכון נוף" /></div>
         <h1>אתר ההרפיות</h1>
         <div class="subtitle">ד״ר אביב נוף, פסיכולוג קליני</div>
-        <div class="version-line">גרסה 353 | 25.12.2026</div>
+        <div class="version-line">גרסה 354 | 25.12.2026</div>
       </div>
       <div class="hero-art">
         <div class="hero-visual" aria-hidden="true">
@@ -2071,13 +2087,13 @@
       <span class="visit-counter-date">מאז 06.10.2026</span>
     </footer>
   </main>
-  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=353" preload="none" playsinline></audio>
+  <audio id="countdownMusicAudio" src="audio/countdown-music.mp3?v=354" preload="none" playsinline></audio>
   <div class="visualizer" id="visualizer" aria-hidden="true">
     <div class="viz-backdrop"></div><div class="viz-droplets" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span></div>
     <div class="viz-layout"><div class="viz-main-row"><div class="viz-visual-area"><div class="viz-core"><div class="viz-center">
   <div class="player-header">
     <button id="vizClose" type="button" aria-label="סגירה ועצירה" title="סגירה ועצירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></button>
-    <div id="vizCenter">לא מתנגן כעת</div>
+    <span class="nofMark" dir="rtl"><i role="img" aria-label="מכון נוף"></i><b>אתר ההרפיות</b></span><div id="vizCenter">לא מתנגן כעת</div>
   </div>
   <div class="cue-stage" id="cueStage" aria-live="polite"></div><div class="breath-coach" id="breathCoach"><div class="breath-phase" id="breathPhase">שאיפה דרך האף</div><div class="breath-instruction" id="breathInstruction">הבטן עולה קלות</div><div class="breath-circle" id="breathCircle"><div class="breath-count" id="breathCount">3</div></div></div>
   <div class="player-status">
@@ -2102,7 +2118,7 @@
   </div>
   </div>
   <script>
-    const APP_VERSION='353';
+    const APP_VERSION='354';
     const siteVisitCounter=document.getElementById('siteVisitCounter');
     function showVisitCounterError(){document.getElementById('visitCounterValue').style.display='none';document.getElementById('visitCounterError').hidden=false;}
     siteVisitCounter.addEventListener('error',showVisitCounterError);
@@ -2440,7 +2456,7 @@ async function requestWakeLock(){if(!('wakeLock'in navigator))return;try{if(!wak
         ]);
       }finally{clearTimeout(timer)}
     }
-    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=353');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
+    async function loadTracks(){try{const t=await fetchConfig('assets/tracks.json?v=354');return Array.isArray(t)&&t.length?t:fallbackTracks}catch(e){return fallbackTracks}}async function loadCues(forceFresh=false){try{const url=`assets/cues.json?v=${encodeURIComponent(APP_VERSION)}${forceFresh?`&cb=${Date.now()}`:''}`;const d=await fetchConfig(url);if(!d||typeof d!=='object')return{};const out={};Object.keys(d).forEach(id=>{if(Array.isArray(d[id]))out[id]=d[id].map(normalizeCue)});return out}catch(e){console.warn('לא ניתן לטעון cues.json',e);return{}}}
 
     async function refreshCuesForTrack(trackId){
       const before=(cuesByTrack[trackId]||[]).length;
@@ -3900,7 +3916,7 @@ function bindCardClickEvents(){
           audio.id = audioId;
           audio.preload = 'auto';
           audio.playsInline = true;
-          audio.src = isHold(track.id) ? track.audio+'?v=353' : track.audio;
+          audio.src = isHold(track.id) ? track.audio+'?v=354' : track.audio;
           audio.dataset.available = 'true';
           audio.dataset.configStatus = 'ready';
           audio.dataset.trackId = track.id;
